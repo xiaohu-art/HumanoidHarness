@@ -1,0 +1,167 @@
+{
+  "task": "I01",
+  "entry": "locate",
+  "sources": {
+    "A": "episode_000000",
+    "B": "episode_000001"
+  },
+  "recovery_origin": "inferred",
+  "nodes": {
+    "locate": {
+      "when": "The target part still lies among the source trays.",
+      "guidance": "Find the flat toothed discs with a raised hub in the left shallow tray. Center the right hand over a single disc, away from the blue divider.",
+      "next": "pick",
+      "recovery": {
+        "when": "The selected tray does not match the part shape.",
+        "to": "locate",
+        "guidance": "Scan along the workbench and identify a single exposed part before reaching."
+      },
+      "examples": {
+        "A": {
+          "tile": 3,
+          "frame": 141,
+          "time_s": 4.7,
+          "knee_deg_lr": [10, 11],
+          "pelvis_pitch_deg": -6
+        },
+        "B": {
+          "tile": 4,
+          "frame": 211,
+          "time_s": 7.03,
+          "knee_deg_lr": [13, 15],
+          "pelvis_pitch_deg": -4
+        }
+      }
+    },
+    "pick": {
+      "when": "One sprocket is accessible and the hand is empty.",
+      "guidance": "Descend around the raised center and opposing edges with the thumb facing the curled fingers.",
+      "next": "extract",
+      "recovery": {
+        "when": "The fingers hit a tray wall or catch two parts.",
+        "to": "locate",
+        "guidance": "Reopen over the clear side of a single sprocket."
+      },
+      "examples": {
+        "A": {
+          "tile": 5,
+          "frame": 224,
+          "time_s": 7.47,
+          "knee_deg_lr": [28, 10],
+          "pelvis_pitch_deg": -1
+        },
+        "B": {
+          "tile": 6,
+          "frame": 301,
+          "time_s": 10.03,
+          "knee_deg_lr": [14, 8],
+          "pelvis_pitch_deg": -13
+        }
+      }
+    },
+    "extract": {
+      "when": "The right hand has closed around the sprocket.",
+      "guidance": "Raise the toothed rim clear of the divider before turning toward the cart.",
+      "next": "transfer",
+      "recovery": {
+        "when": "The part stays on the tray as the wrist lifts.",
+        "to": "pick",
+        "guidance": "Lower onto the exposed section and deepen the wrap."
+      },
+      "examples": {
+        "A": {
+          "tile": 8,
+          "frame": 423,
+          "time_s": 14.1,
+          "knee_deg_lr": [14, 14],
+          "pelvis_pitch_deg": -3
+        },
+        "B": {
+          "tile": 8,
+          "frame": 452,
+          "time_s": 15.07,
+          "knee_deg_lr": [13, 48],
+          "pelvis_pitch_deg": -3
+        }
+      }
+    },
+    "transfer": {
+      "when": "One sprocket is moving with the hand above the tray.",
+      "guidance": "Turn with the part close to the palm. Approach the shallow receiving bin on the adjacent cart from its open side, clear of the push bar.",
+      "next": "deposit",
+      "recovery": {
+        "when": "The part separates from the hand.",
+        "to": "pick",
+        "guidance": "Locate the fallen part in live views and lower with the knees to grasp it where it rests."
+      },
+      "examples": {
+        "A": {
+          "tile": 11,
+          "frame": 618,
+          "time_s": 20.6,
+          "knee_deg_lr": [25, 39],
+          "pelvis_pitch_deg": 1
+        },
+        "B": {
+          "tile": 11,
+          "frame": 674,
+          "time_s": 22.47,
+          "knee_deg_lr": [35, 41],
+          "pelvis_pitch_deg": -2
+        }
+      }
+    },
+    "deposit": {
+      "when": "The right hand is over the cart's receiving bin.",
+      "guidance": "Center the entire sprocket within the bin outline. Lower near the bottom and open the fingers without striking the rim.",
+      "next": "clear",
+      "recovery": {
+        "when": "An end projects outside the receiving bin.",
+        "to": "transfer",
+        "guidance": "Lift above the rim and adjust the wrist toward the bin center."
+      },
+      "examples": {
+        "A": {
+          "tile": 13,
+          "frame": 705,
+          "time_s": 23.5,
+          "knee_deg_lr": [21, 41],
+          "pelvis_pitch_deg": -2
+        },
+        "B": {
+          "tile": 14,
+          "frame": 849,
+          "time_s": 28.3,
+          "knee_deg_lr": [12, 15],
+          "pelvis_pitch_deg": -4
+        }
+      }
+    },
+    "clear": {
+      "when": "The sprocket is inside the receiving bin.",
+      "guidance": "Withdraw upward, leaving the part independent of the fingers and stably supported for a full second.",
+      "next": null,
+      "recovery": {
+        "when": "The part hangs on the rim or follows the hand.",
+        "to": "deposit",
+        "guidance": "Lower inside the bin and free the trapped edge before opening wider."
+      },
+      "examples": {
+        "A": {
+          "tile": 16,
+          "frame": 846,
+          "time_s": 28.2,
+          "knee_deg_lr": [25, 14],
+          "pelvis_pitch_deg": -4
+        },
+        "B": {
+          "tile": 16,
+          "frame": 903,
+          "time_s": 30.1,
+          "knee_deg_lr": [10, 12],
+          "pelvis_pitch_deg": -5
+        }
+      }
+    }
+  }
+}

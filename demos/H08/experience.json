@@ -1,0 +1,167 @@
+{
+  "task": "H08",
+  "entry": "open",
+  "sources": {
+    "A": "episode_000000",
+    "B": "episode_000001"
+  },
+  "recovery_origin": "inferred",
+  "nodes": {
+    "open": {
+      "when": "The refrigerator is closed or barely open.",
+      "guidance": "Take the vertical handle with the right hand. Pull outward while shifting the body out of the door sweep.",
+      "next": "access",
+      "recovery": {
+        "when": "The fingers slip off the handle.",
+        "to": "open",
+        "guidance": "Approach across the bar and close around it before pulling."
+      },
+      "examples": {
+        "A": {
+          "tile": 4,
+          "frame": 400,
+          "time_s": 13.33,
+          "knee_deg_lr": [15, 16],
+          "pelvis_pitch_deg": 14
+        },
+        "B": {
+          "tile": 3,
+          "frame": 337,
+          "time_s": 11.23,
+          "knee_deg_lr": [22, 15],
+          "pelvis_pitch_deg": 15
+        }
+      }
+    },
+    "access": {
+      "when": "The door has swung out and the shelf is partly visible.",
+      "guidance": "Release the handle once there is room. Move around the free edge and align the right shoulder with the fruit shelf.",
+      "next": "grasp",
+      "recovery": {
+        "when": "The door blocks the reaching path.",
+        "to": "open",
+        "guidance": "Guide it farther outward while keeping the wrist out of the pinch gap."
+      },
+      "examples": {
+        "A": {
+          "tile": 8,
+          "frame": 729,
+          "time_s": 24.3,
+          "knee_deg_lr": [20, 22],
+          "pelvis_pitch_deg": 13
+        },
+        "B": {
+          "tile": 6,
+          "frame": 480,
+          "time_s": 16.0,
+          "knee_deg_lr": [23, 15],
+          "pelvis_pitch_deg": 5
+        }
+      }
+    },
+    "grasp": {
+      "when": "The apple is visible and accessible inside the refrigerator.",
+      "guidance": "Lower with the knees and bring the right hand around the round fruit. Oppose the thumb and draw the apple outward past the shelf lip.",
+      "next": "carry",
+      "recovery": {
+        "when": "The apple rolls deeper or the palm hits the door.",
+        "to": "access",
+        "guidance": "Restore a clear approach from the newly visible side."
+      },
+      "examples": {
+        "A": {
+          "tile": 10,
+          "frame": 928,
+          "time_s": 30.93,
+          "knee_deg_lr": [26, 30],
+          "pelvis_pitch_deg": 31
+        },
+        "B": {
+          "tile": 9,
+          "frame": 938,
+          "time_s": 31.27,
+          "knee_deg_lr": [40, 25],
+          "pelvis_pitch_deg": 33
+        }
+      }
+    },
+    "carry": {
+      "when": "The apple is enclosed in the right hand and clear of the shelf.",
+      "guidance": "Rise and turn toward the sink, keeping the fruit tucked in the palm and clear of the door.",
+      "next": "drop",
+      "recovery": {
+        "when": "The apple stays behind on the shelf.",
+        "to": "grasp",
+        "guidance": "Reacquire the fruit before leaving the refrigerator."
+      },
+      "examples": {
+        "A": {
+          "tile": 12,
+          "frame": 1238,
+          "time_s": 41.27,
+          "knee_deg_lr": [18, 10],
+          "pelvis_pitch_deg": 2
+        },
+        "B": {
+          "tile": 12,
+          "frame": 1544,
+          "time_s": 51.47,
+          "knee_deg_lr": [33, 82],
+          "pelvis_pitch_deg": -1
+        }
+      }
+    },
+    "drop": {
+      "when": "The fruit is above the open sink.",
+      "guidance": "Move past the counter lip, lower the fruit into the basin and open the fingers.",
+      "next": "clear",
+      "recovery": {
+        "when": "The arm is still over the counter.",
+        "to": "carry",
+        "guidance": "Step toward the basin with the grip maintained."
+      },
+      "examples": {
+        "A": {
+          "tile": 14,
+          "frame": 1755,
+          "time_s": 58.5,
+          "knee_deg_lr": [31, 18],
+          "pelvis_pitch_deg": 6
+        },
+        "B": {
+          "tile": 14,
+          "frame": 1791,
+          "time_s": 59.7,
+          "knee_deg_lr": [18, 12],
+          "pelvis_pitch_deg": 11
+        }
+      }
+    },
+    "clear": {
+      "when": "The apple is free in the sink.",
+      "guidance": "Move the hand clear as the fruit rolls to rest inside the basin.",
+      "next": null,
+      "recovery": {
+        "when": "The apple remains caught between the fingers.",
+        "to": "drop",
+        "guidance": "Extend the fingers over the interior."
+      },
+      "examples": {
+        "A": {
+          "tile": 16,
+          "frame": 1857,
+          "time_s": 61.9,
+          "knee_deg_lr": [8, 11],
+          "pelvis_pitch_deg": 1
+        },
+        "B": {
+          "tile": 16,
+          "frame": 1877,
+          "time_s": 62.57,
+          "knee_deg_lr": [13, 9],
+          "pelvis_pitch_deg": -2
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "task": "H01",
+  "entry": "square_up",
+  "sources": {
+    "A": "episode_000000",
+    "B": "episode_000001"
+  },
+  "recovery_origin": "inferred",
+  "nodes": {
+    "square_up": {
+      "when": "The table or one side of the carton is still out of reach.",
+      "guidance": "Face the taped top squarely, with the carton between the shoulders and the bottle outside the arm path.",
+      "next": "enclose",
+      "recovery": {
+        "when": "Only one side is accessible.",
+        "to": "square_up",
+        "guidance": "Shift the feet and turn the trunk together to equalize reach."
+      },
+      "examples": {
+        "A": {
+          "tile": 5,
+          "frame": 231,
+          "time_s": 7.7,
+          "knee_deg_lr": [16, 17],
+          "pelvis_pitch_deg": -1
+        },
+        "B": {
+          "tile": 6,
+          "frame": 215,
+          "time_s": 7.17,
+          "knee_deg_lr": [15, 17],
+          "pelvis_pitch_deg": 0
+        }
+      }
+    },
+    "enclose": {
+      "when": "Both side faces are accessible and the box is supported by the table.",
+      "guidance": "Open both forearms wider than the box. Bring the palms down along opposite side panels with the wrists at similar heights.",
+      "next": "compress",
+      "recovery": {
+        "when": "An arm hits the near corner or lid.",
+        "to": "square_up",
+        "guidance": "Widen before reaching around the front corners again."
+      },
+      "examples": {
+        "A": {
+          "tile": 9,
+          "frame": 408,
+          "time_s": 13.6,
+          "knee_deg_lr": [20, 18],
+          "pelvis_pitch_deg": 1
+        },
+        "B": {
+          "tile": 11,
+          "frame": 429,
+          "time_s": 14.3,
+          "knee_deg_lr": [24, 23],
+          "pelvis_pitch_deg": 11
+        }
+      }
+    },
+    "compress": {
+      "when": "The hands flank the carton near its middle.",
+      "guidance": "Bring both arms inward together. Maintain opposing pressure while flexing the elbows, keeping the top level.",
+      "next": "lift",
+      "recovery": {
+        "when": "The carton rotates or only one arm makes contact.",
+        "to": "enclose",
+        "guidance": "Reduce the stronger side's pressure, level the wrists and center the carton."
+      },
+      "examples": {
+        "A": {
+          "tile": 13,
+          "frame": 584,
+          "time_s": 19.47,
+          "knee_deg_lr": [11, 18],
+          "pelvis_pitch_deg": 2
+        },
+        "B": {
+          "tile": 12,
+          "frame": 483,
+          "time_s": 16.1,
+          "knee_deg_lr": [31, 21],
+          "pelvis_pitch_deg": 15
+        }
+      }
+    },
+    "lift": {
+      "when": "Both arms have purchase and the box moves with them.",
+      "guidance": "Raise both elbows together and draw the load toward the upper body. Maintain the arm spacing as the bottom clears the tabletop.",
+      "next": "support",
+      "recovery": {
+        "when": "The carton slips between the hands.",
+        "to": "compress",
+        "guidance": "Lower toward support and restore symmetric inward pressure before lifting."
+      },
+      "examples": {
+        "A": {
+          "tile": 14,
+          "frame": 627,
+          "time_s": 20.9,
+          "knee_deg_lr": [9, 18],
+          "pelvis_pitch_deg": 0
+        },
+        "B": {
+          "tile": 13,
+          "frame": 537,
+          "time_s": 17.9,
+          "knee_deg_lr": [26, 31],
+          "pelvis_pitch_deg": 16
+        }
+      }
+    },
+    "support": {
+      "when": "The entire carton is clear of the table.",
+      "guidance": "Continue supporting it at a steady height with both arms. Preserve lateral pressure through the settling motion.",
+      "next": null,
+      "recovery": {
+        "when": "The box sinks or an edge touches down.",
+        "to": "lift",
+        "guidance": "Recover the lift with both arms while keeping the torso centered."
+      },
+      "examples": {
+        "A": {
+          "tile": 16,
+          "frame": 701,
+          "time_s": 23.37,
+          "knee_deg_lr": [8, 20],
+          "pelvis_pitch_deg": 0
+        },
+        "B": {
+          "tile": 16,
+          "frame": 644,
+          "time_s": 21.47,
+          "knee_deg_lr": [17, 16],
+          "pelvis_pitch_deg": 1
+        }
+      }
+    }
+  }
+}

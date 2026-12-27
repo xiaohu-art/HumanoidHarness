@@ -1,0 +1,141 @@
+{
+  "task": "H07",
+  "entry": "approach",
+  "sources": {
+    "A": "episode_000000",
+    "B": "episode_000001"
+  },
+  "recovery_origin": "inferred",
+  "nodes": {
+    "approach": {
+      "when": "The blue cup is on the dining table.",
+      "guidance": "Bring the right palm alongside the cup body with clearance for fingers on either side. Identify the requested coffee table near the sofa.",
+      "next": "grasp",
+      "recovery": {
+        "when": "The handle blocks a side grasp.",
+        "to": "approach",
+        "guidance": "Shift the wrist around the cup to a clear section of its wall."
+      },
+      "examples": {
+        "A": {
+          "tile": 3,
+          "frame": 142,
+          "time_s": 4.73,
+          "knee_deg_lr": [23, 19],
+          "pelvis_pitch_deg": -1
+        },
+        "B": {
+          "tile": 3,
+          "frame": 109,
+          "time_s": 3.63,
+          "knee_deg_lr": [39, 20],
+          "pelvis_pitch_deg": -3
+        }
+      }
+    },
+    "grasp": {
+      "when": "The hand surrounds the side of the cup.",
+      "guidance": "Close the right hand around the cup body and lift vertically above the table edge while keeping the opening up.",
+      "next": "transport",
+      "recovery": {
+        "when": "The cup tilts against the tabletop.",
+        "to": "approach",
+        "guidance": "Release pressure and center the palm lower on the side."
+      },
+      "examples": {
+        "A": {
+          "tile": 6,
+          "frame": 301,
+          "time_s": 10.03,
+          "knee_deg_lr": [60, 51],
+          "pelvis_pitch_deg": 10
+        },
+        "B": {
+          "tile": 6,
+          "frame": 275,
+          "time_s": 9.17,
+          "knee_deg_lr": [53, 48],
+          "pelvis_pitch_deg": 14
+        }
+      }
+    },
+    "transport": {
+      "when": "The cup is clear and follows the palm.",
+      "guidance": "Turn toward the sofa while holding the cup away from furniture. Look across the seating area to identify the intended coffee table.",
+      "next": "lower",
+      "recovery": {
+        "when": "The cup slips during the turn.",
+        "to": "grasp",
+        "guidance": "Recover the cup at its observed location and tighten the wrap."
+      },
+      "examples": {
+        "A": {
+          "tile": 9,
+          "frame": 499,
+          "time_s": 16.63,
+          "knee_deg_lr": [18, 55],
+          "pelvis_pitch_deg": -7
+        },
+        "B": {
+          "tile": 9,
+          "frame": 481,
+          "time_s": 16.03,
+          "knee_deg_lr": [24, 24],
+          "pelvis_pitch_deg": -5
+        }
+      }
+    },
+    "lower": {
+      "when": "The intended tabletop is below the held cup.",
+      "guidance": "Bend the knees for the low surface. Lower the cup vertically well inside its perimeter, handle clear of the fingers.",
+      "next": "clear",
+      "recovery": {
+        "when": "The support is ambiguous or the cup is over the edge.",
+        "to": "transport",
+        "guidance": "Check the sofa and surrounding tables before committing to release."
+      },
+      "examples": {
+        "A": {
+          "tile": 13,
+          "frame": 786,
+          "time_s": 26.2,
+          "knee_deg_lr": [56, 42],
+          "pelvis_pitch_deg": 33
+        },
+        "B": {
+          "tile": 13,
+          "frame": 762,
+          "time_s": 25.4,
+          "knee_deg_lr": [71, 77],
+          "pelvis_pitch_deg": 33
+        }
+      }
+    },
+    "clear": {
+      "when": "The cup base rests on the target table.",
+      "guidance": "Open the hand and move sideways clear of the handle while keeping the cup upright.",
+      "next": null,
+      "recovery": {
+        "when": "The cup follows the fingers or tips.",
+        "to": "lower",
+        "guidance": "Unload and steady the cup against the tabletop before opening wider."
+      },
+      "examples": {
+        "A": {
+          "tile": 16,
+          "frame": 855,
+          "time_s": 28.5,
+          "knee_deg_lr": [55, 44],
+          "pelvis_pitch_deg": 37
+        },
+        "B": {
+          "tile": 16,
+          "frame": 825,
+          "time_s": 27.5,
+          "knee_deg_lr": [71, 77],
+          "pelvis_pitch_deg": 34
+        }
+      }
+    }
+  }
+}

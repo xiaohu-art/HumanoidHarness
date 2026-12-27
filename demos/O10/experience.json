@@ -1,0 +1,167 @@
+{
+  "task": "O10",
+  "entry": "approach",
+  "sources": {
+    "A": "episode_000000",
+    "B": "episode_000001"
+  },
+  "recovery_origin": "inferred",
+  "nodes": {
+    "approach": {
+      "when": "The cushion lies on the floor beside the chairs.",
+      "guidance": "Face its wide edge and align the feet for a deep squat with room for both arms to descend.",
+      "next": "crouch",
+      "recovery": {
+        "when": "One side would be out of reach when low.",
+        "to": "approach",
+        "guidance": "Center the stance before descending."
+      },
+      "examples": {
+        "A": {
+          "tile": 3,
+          "frame": 232,
+          "time_s": 7.73,
+          "knee_deg_lr": [128, 129],
+          "pelvis_pitch_deg": -3
+        },
+        "B": {
+          "tile": 3,
+          "frame": 219,
+          "time_s": 7.3,
+          "knee_deg_lr": [30, 32],
+          "pelvis_pitch_deg": 22
+        }
+      }
+    },
+    "crouch": {
+      "when": "Both narrow ends are accessible from above.",
+      "guidance": "Lower the pelvis deeply with both knees flexing together. Spread the hands outside the cushion at matching heights.",
+      "next": "lift",
+      "recovery": {
+        "when": "The arms touch only the upper face.",
+        "to": "crouch",
+        "guidance": "Lower the hips, widen the wrists and slide along the sides."
+      },
+      "examples": {
+        "A": {
+          "tile": 6,
+          "frame": 640,
+          "time_s": 21.33,
+          "knee_deg_lr": [150, 151],
+          "pelvis_pitch_deg": -5
+        },
+        "B": {
+          "tile": 5,
+          "frame": 641,
+          "time_s": 21.37,
+          "knee_deg_lr": [145, 151],
+          "pelvis_pitch_deg": 21
+        }
+      }
+    },
+    "lift": {
+      "when": "The hands flank opposite ends of the cushion.",
+      "guidance": "Press inward on both ends and extend the legs, keeping the wide face balanced between the hands.",
+      "next": "carry",
+      "recovery": {
+        "when": "The cushion folds away or slides down.",
+        "to": "crouch",
+        "guidance": "Reacquire the sides near the lower edges before extending the legs."
+      },
+      "examples": {
+        "A": {
+          "tile": 9,
+          "frame": 736,
+          "time_s": 24.53,
+          "knee_deg_lr": [144, 146],
+          "pelvis_pitch_deg": 20
+        },
+        "B": {
+          "tile": 8,
+          "frame": 730,
+          "time_s": 24.33,
+          "knee_deg_lr": [136, 138],
+          "pelvis_pitch_deg": 33
+        }
+      }
+    },
+    "carry": {
+      "when": "The cushion is lifted clear of the floor.",
+      "guidance": "Turn toward the target meeting chair. Align the long edge with the seat and carry the cushion over the seat opening.",
+      "next": "lower",
+      "recovery": {
+        "when": "The cushion hits the backrest.",
+        "to": "carry",
+        "guidance": "Withdraw slightly and adjust the approach above the seat."
+      },
+      "examples": {
+        "A": {
+          "tile": 10,
+          "frame": 928,
+          "time_s": 30.93,
+          "knee_deg_lr": [10, 9],
+          "pelvis_pitch_deg": 3
+        },
+        "B": {
+          "tile": 9,
+          "frame": 876,
+          "time_s": 29.2,
+          "knee_deg_lr": [13, 12],
+          "pelvis_pitch_deg": -1
+        }
+      }
+    },
+    "lower": {
+      "when": "The seat is directly below the cushion.",
+      "guidance": "Flex the knees again to seat the cushion inside the chair outline, clear of the backrest.",
+      "next": "clear",
+      "recovery": {
+        "when": "A corner hangs off the seat.",
+        "to": "carry",
+        "guidance": "Recenter above the seat before unloading."
+      },
+      "examples": {
+        "A": {
+          "tile": 13,
+          "frame": 1224,
+          "time_s": 40.8,
+          "knee_deg_lr": [66, 69],
+          "pelvis_pitch_deg": 3
+        },
+        "B": {
+          "tile": 11,
+          "frame": 1147,
+          "time_s": 38.23,
+          "knee_deg_lr": [48, 57],
+          "pelvis_pitch_deg": 20
+        }
+      }
+    },
+    "clear": {
+      "when": "The seat carries the cushion.",
+      "guidance": "Open outward, straighten and leave the cushion resting on the seat.",
+      "next": null,
+      "recovery": {
+        "when": "The cushion moves with the hands.",
+        "to": "lower",
+        "guidance": "Lower to support and reduce pressure on both ends together."
+      },
+      "examples": {
+        "A": {
+          "tile": 16,
+          "frame": 1392,
+          "time_s": 46.4,
+          "knee_deg_lr": [12, 17],
+          "pelvis_pitch_deg": 4
+        },
+        "B": {
+          "tile": 14,
+          "frame": 1220,
+          "time_s": 40.67,
+          "knee_deg_lr": [21, 33],
+          "pelvis_pitch_deg": 23
+        }
+      }
+    }
+  }
+}

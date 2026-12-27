@@ -1,0 +1,141 @@
+{
+  "task": "I08",
+  "entry": "align",
+  "sources": {
+    "A": "episode_000000",
+    "B": "episode_000001"
+  },
+  "recovery_origin": "inferred",
+  "nodes": {
+    "align": {
+      "when": "The blue cart is stationary and the handle is ahead.",
+      "guidance": "Stand behind the crossbar with the torso centered. Locate the intended area beside the conveyor using the roller bed and floor markings together.",
+      "next": "grip",
+      "recovery": {
+        "when": "The heading points toward shelving or a pallet.",
+        "to": "align",
+        "guidance": "Choose a route with turning room for the cart's far end."
+      },
+      "examples": {
+        "A": {
+          "tile": 2,
+          "frame": 61,
+          "time_s": 2.03,
+          "knee_deg_lr": [14, 12],
+          "pelvis_pitch_deg": -2
+        },
+        "B": {
+          "tile": 2,
+          "frame": 63,
+          "time_s": 2.1,
+          "knee_deg_lr": [17, 17],
+          "pelvis_pitch_deg": -4
+        }
+      }
+    },
+    "grip": {
+      "when": "The horizontal push bar is at arm's length.",
+      "guidance": "Set the hands apart along the bar, hooking the fingers over it with the thumbs below. Keep the elbows bent.",
+      "next": "steer",
+      "recovery": {
+        "when": "A palm slides along the bar.",
+        "to": "align",
+        "guidance": "Bring the feet up behind the cart and rewrap the bar."
+      },
+      "examples": {
+        "A": {
+          "tile": 7,
+          "frame": 352,
+          "time_s": 11.73,
+          "knee_deg_lr": [13, 21],
+          "pelvis_pitch_deg": -10
+        },
+        "B": {
+          "tile": 6,
+          "frame": 252,
+          "time_s": 8.4,
+          "knee_deg_lr": [13, 22],
+          "pelvis_pitch_deg": -11
+        }
+      }
+    },
+    "steer": {
+      "when": "The hands control the handle and the cart is short of its destination.",
+      "guidance": "Drive with short walking steps and steer with unequal arm extension. Track the front corners against the conveyor as the wheels swivel.",
+      "next": "brake",
+      "recovery": {
+        "when": "The cart yaws away or a hand loses purchase.",
+        "to": "grip",
+        "guidance": "Ease the push, recenter behind the bar and regain leverage."
+      },
+      "examples": {
+        "A": {
+          "tile": 9,
+          "frame": 433,
+          "time_s": 14.43,
+          "knee_deg_lr": [47, 76],
+          "pelvis_pitch_deg": -14
+        },
+        "B": {
+          "tile": 10,
+          "frame": 471,
+          "time_s": 15.7,
+          "knee_deg_lr": [76, 55],
+          "pelvis_pitch_deg": -14
+        }
+      }
+    },
+    "brake": {
+      "when": "The cart is entering the intended area beside the conveyor.",
+      "guidance": "Shorten the stride and brake through the handle with flexed knees. Straighten the wheels and arrest rotation before letting go.",
+      "next": "park",
+      "recovery": {
+        "when": "The cart is stationary beside the wrong landmark.",
+        "to": "steer",
+        "guidance": "Reorient toward the actual roller conveyor and correct the position."
+      },
+      "examples": {
+        "A": {
+          "tile": 12,
+          "frame": 615,
+          "time_s": 20.5,
+          "knee_deg_lr": [44, 38],
+          "pelvis_pitch_deg": -12
+        },
+        "B": {
+          "tile": 12,
+          "frame": 567,
+          "time_s": 18.9,
+          "knee_deg_lr": [30, 34],
+          "pelvis_pitch_deg": -6
+        }
+      }
+    },
+    "park": {
+      "when": "The cart is stopped in the intended area.",
+      "guidance": "Ease off the bar without another push. Withdraw the hands and monitor the wheels relative to fixed floor marks.",
+      "next": null,
+      "recovery": {
+        "when": "The cart drifts after release.",
+        "to": "brake",
+        "guidance": "Retake the bar and counter the residual roll."
+      },
+      "examples": {
+        "A": {
+          "tile": 16,
+          "frame": 738,
+          "time_s": 24.6,
+          "knee_deg_lr": [14, 12],
+          "pelvis_pitch_deg": 1
+        },
+        "B": {
+          "tile": 16,
+          "frame": 756,
+          "time_s": 25.2,
+          "knee_deg_lr": [12, 13],
+          "pelvis_pitch_deg": -2
+        }
+      }
+    }
+  }
+}

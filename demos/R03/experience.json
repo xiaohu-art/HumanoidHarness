@@ -1,0 +1,167 @@
+{
+  "task": "R03",
+  "entry": "approach",
+  "sources": {
+    "A": "episode_000000",
+    "B": "episode_000001"
+  },
+  "recovery_origin": "inferred",
+  "nodes": {
+    "approach": {
+      "when": "The upright boxed product is between the drink and the nearby basket.",
+      "guidance": "Face the narrow side of the box. Bring the open right palm toward the box body, with space for the fingers to pass its front and back faces.",
+      "next": "grip",
+      "recovery": {
+        "when": "The basket handle obstructs the reaching hand.",
+        "to": "approach",
+        "guidance": "Use the exposed vertical edge and approach below the handle's sweep."
+      },
+      "examples": {
+        "A": {
+          "tile": 3,
+          "frame": 173,
+          "time_s": 5.77,
+          "knee_deg_lr": [11, 12],
+          "pelvis_pitch_deg": 0
+        },
+        "B": {
+          "tile": 5,
+          "frame": 246,
+          "time_s": 8.2,
+          "knee_deg_lr": [28, 22],
+          "pelvis_pitch_deg": 5
+        }
+      }
+    },
+    "grip": {
+      "when": "The right hand spans a narrow side of the package.",
+      "guidance": "Close the thumb and fingers on opposite broad faces near mid-height. Lift the base clear of the counter before moving sideways.",
+      "next": "carry",
+      "recovery": {
+        "when": "The package tips, slides or stays behind.",
+        "to": "approach",
+        "guidance": "Reopen, align lower around the side and close deeper with the palm against the edge."
+      },
+      "examples": {
+        "A": {
+          "tile": 6,
+          "frame": 409,
+          "time_s": 13.63,
+          "knee_deg_lr": [19, 18],
+          "pelvis_pitch_deg": -1
+        },
+        "B": {
+          "tile": 8,
+          "frame": 369,
+          "time_s": 12.3,
+          "knee_deg_lr": [29, 24],
+          "pelvis_pitch_deg": 2
+        }
+      }
+    },
+    "carry": {
+      "when": "The product is off the counter and follows the right hand.",
+      "guidance": "Raise the lowest corner above the tall orange handle and rim as needed. Turn toward the basket while keeping the box close and supported.",
+      "next": "insert",
+      "recovery": {
+        "when": "The box stops following the hand.",
+        "to": "grip",
+        "guidance": "Locate the product in the live views and recover the side grasp."
+      },
+      "examples": {
+        "A": {
+          "tile": 9,
+          "frame": 605,
+          "time_s": 20.17,
+          "knee_deg_lr": [18, 23],
+          "pelvis_pitch_deg": -3
+        },
+        "B": {
+          "tile": 12,
+          "frame": 615,
+          "time_s": 20.5,
+          "knee_deg_lr": [24, 14],
+          "pelvis_pitch_deg": -3
+        }
+      }
+    },
+    "insert": {
+      "when": "The box has cleared the near rim and the handle is visible.",
+      "guidance": "Angle the narrow end into the clear half of the basket beside the handle. Center the full package within the walls before opening.",
+      "next": "release",
+      "recovery": {
+        "when": "A corner or the wrist contacts the handle.",
+        "to": "carry",
+        "guidance": "Lift back above the obstruction and change wrist yaw to use the free side."
+      },
+      "examples": {
+        "A": {
+          "tile": 11,
+          "frame": 788,
+          "time_s": 26.27,
+          "knee_deg_lr": [18, 16],
+          "pelvis_pitch_deg": 0
+        },
+        "B": {
+          "tile": 14,
+          "frame": 687,
+          "time_s": 22.9,
+          "knee_deg_lr": [23, 16],
+          "pelvis_pitch_deg": -3
+        }
+      }
+    },
+    "release": {
+      "when": "The lower end is inside the basket and the fingers can open clear of the handle.",
+      "guidance": "Lower toward the basket floor, release the side pinch and retract vertically. Allow the box to tip naturally inside.",
+      "next": "settle",
+      "recovery": {
+        "when": "The box catches on the rim or remains attached to a finger.",
+        "to": "insert",
+        "guidance": "Support the box again, clear the rim and open with the hand above the walls."
+      },
+      "examples": {
+        "A": {
+          "tile": 12,
+          "frame": 810,
+          "time_s": 27.0,
+          "knee_deg_lr": [19, 16],
+          "pelvis_pitch_deg": -1
+        },
+        "B": {
+          "tile": 15,
+          "frame": 708,
+          "time_s": 23.6,
+          "knee_deg_lr": [26, 17],
+          "pelvis_pitch_deg": -5
+        }
+      }
+    },
+    "settle": {
+      "when": "The product is free inside the basket.",
+      "guidance": "Keep the hand outside the opening while the package finishes rocking. Preserve independent support as simulation time advances.",
+      "next": null,
+      "recovery": {
+        "when": "The box straddles the rim or falls outside.",
+        "to": "grip",
+        "guidance": "Regain the exposed edge and lift clear before centering it again."
+      },
+      "examples": {
+        "A": {
+          "tile": 16,
+          "frame": 1038,
+          "time_s": 34.6,
+          "knee_deg_lr": [9, 12],
+          "pelvis_pitch_deg": 0
+        },
+        "B": {
+          "tile": 16,
+          "frame": 738,
+          "time_s": 24.6,
+          "knee_deg_lr": [24, 17],
+          "pelvis_pitch_deg": -4
+        }
+      }
+    }
+  }
+}

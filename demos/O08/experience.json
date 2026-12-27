@@ -1,0 +1,141 @@
+{
+  "task": "O08",
+  "entry": "right_door",
+  "sources": {
+    "A": "episode_000000",
+    "B": "episode_000001"
+  },
+  "recovery_origin": "inferred",
+  "nodes": {
+    "right_door": {
+      "when": "The green cabinet is closed.",
+      "guidance": "Reach the right pull with the right hand and draw the panel outward while moving outside its sweep.",
+      "next": "left_door",
+      "recovery": {
+        "when": "The fingers slide off the pull.",
+        "to": "right_door",
+        "guidance": "Oppose the thumb behind the vertical pull before stepping back."
+      },
+      "examples": {
+        "A": {
+          "tile": 3,
+          "frame": 173,
+          "time_s": 5.77,
+          "knee_deg_lr": [12, 12],
+          "pelvis_pitch_deg": 2
+        },
+        "B": {
+          "tile": 4,
+          "frame": 245,
+          "time_s": 8.17,
+          "knee_deg_lr": [20, 19],
+          "pelvis_pitch_deg": 4
+        }
+      }
+    },
+    "left_door": {
+      "when": "One panel is open but the second restricts access to the shelf.",
+      "guidance": "Use the left hand to guide the other panel aside and leave the right hand free for the file.",
+      "next": "reach",
+      "recovery": {
+        "when": "A panel blocks the centerline.",
+        "to": "left_door",
+        "guidance": "Reopen the obstructing panel before reaching into the shelf."
+      },
+      "examples": {
+        "A": {
+          "tile": 8,
+          "frame": 564,
+          "time_s": 18.8,
+          "knee_deg_lr": [17, 9],
+          "pelvis_pitch_deg": -1
+        },
+        "B": {
+          "tile": 9,
+          "frame": 574,
+          "time_s": 19.13,
+          "knee_deg_lr": [18, 11],
+          "pelvis_pitch_deg": -3
+        }
+      }
+    },
+    "reach": {
+      "when": "There is a clear opening to the blue file box.",
+      "guidance": "Lower the pelvis to shelf height. Thread the right arm below the shelf above the file while the left hand stays clear.",
+      "next": "extract",
+      "recovery": {
+        "when": "The upper shelf blocks the wrist.",
+        "to": "reach",
+        "guidance": "Crouch farther and flatten the approach along the shelf."
+      },
+      "examples": {
+        "A": {
+          "tile": 11,
+          "frame": 831,
+          "time_s": 27.7,
+          "knee_deg_lr": [15, 14],
+          "pelvis_pitch_deg": 8
+        },
+        "B": {
+          "tile": 11,
+          "frame": 687,
+          "time_s": 22.9,
+          "knee_deg_lr": [9, 15],
+          "pelvis_pitch_deg": 2
+        }
+      }
+    },
+    "extract": {
+      "when": "The right fingers can grasp the exposed spine or edge.",
+      "guidance": "Grip the file with one hand and pull along the shelf until the far edge clears the opening.",
+      "next": "hold",
+      "recovery": {
+        "when": "The box binds against a side wall.",
+        "to": "reach",
+        "guidance": "Align the wrist with the file and draw straight through the open gap."
+      },
+      "examples": {
+        "A": {
+          "tile": 13,
+          "frame": 1116,
+          "time_s": 37.2,
+          "knee_deg_lr": [65, 69],
+          "pelvis_pitch_deg": 15
+        },
+        "B": {
+          "tile": 13,
+          "frame": 1028,
+          "time_s": 34.27,
+          "knee_deg_lr": [34, 41],
+          "pelvis_pitch_deg": 23
+        }
+      }
+    },
+    "hold": {
+      "when": "The whole file is outside the cabinet.",
+      "guidance": "Rise carefully with the file supported in one hand and keep it clear of both doors.",
+      "next": null,
+      "recovery": {
+        "when": "The lower corner remains inside.",
+        "to": "extract",
+        "guidance": "Finish drawing the box outward before standing taller."
+      },
+      "examples": {
+        "A": {
+          "tile": 15,
+          "frame": 1217,
+          "time_s": 40.57,
+          "knee_deg_lr": [50, 60],
+          "pelvis_pitch_deg": 14
+        },
+        "B": {
+          "tile": 15,
+          "frame": 1203,
+          "time_s": 40.1,
+          "knee_deg_lr": [57, 67],
+          "pelvis_pitch_deg": 13
+        }
+      }
+    }
+  }
+}

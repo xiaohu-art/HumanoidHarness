@@ -1,0 +1,167 @@
+{
+  "task": "O04",
+  "entry": "locate",
+  "sources": {
+    "A": "episode_000000",
+    "B": "episode_000001"
+  },
+  "recovery_origin": "inferred",
+  "nodes": {
+    "locate": {
+      "when": "Several file boxes stand in the same compartment.",
+      "guidance": "Identify the leaning outer file by the gap along its exposed edge. Align the right shoulder with that opening.",
+      "next": "grip",
+      "recovery": {
+        "when": "The hand points between two upright neighbors.",
+        "to": "locate",
+        "guidance": "Trace the tilted spine down to the gap before reaching."
+      },
+      "examples": {
+        "A": {
+          "tile": 4,
+          "frame": 154,
+          "time_s": 5.13,
+          "knee_deg_lr": [22, 18],
+          "pelvis_pitch_deg": 16
+        },
+        "B": {
+          "tile": 4,
+          "frame": 180,
+          "time_s": 6.0,
+          "knee_deg_lr": [31, 26],
+          "pelvis_pitch_deg": 11
+        }
+      }
+    },
+    "grip": {
+      "when": "The exposed edge of the leaning file is reachable.",
+      "guidance": "Lower the knees to align the palm. Insert the right fingertips along the gap and close across the exposed side of this file alone.",
+      "next": "extract",
+      "recovery": {
+        "when": "The fingers catch a neighbor.",
+        "to": "locate",
+        "guidance": "Open slightly and approach the accessible outer edge."
+      },
+      "examples": {
+        "A": {
+          "tile": 7,
+          "frame": 276,
+          "time_s": 9.2,
+          "knee_deg_lr": [21, 22],
+          "pelvis_pitch_deg": 25
+        },
+        "B": {
+          "tile": 7,
+          "frame": 360,
+          "time_s": 12.0,
+          "knee_deg_lr": [62, 70],
+          "pelvis_pitch_deg": 15
+        }
+      }
+    },
+    "extract": {
+      "when": "The selected file moves independently of the row.",
+      "guidance": "Draw the file out along the slot and lift its lower corner clear before turning toward the desk.",
+      "next": "carry",
+      "recovery": {
+        "when": "The lower corner remains caught.",
+        "to": "grip",
+        "guidance": "Retain contact while aligning the box with the tilted opening."
+      },
+      "examples": {
+        "A": {
+          "tile": 9,
+          "frame": 324,
+          "time_s": 10.8,
+          "knee_deg_lr": [34, 56],
+          "pelvis_pitch_deg": 11
+        },
+        "B": {
+          "tile": 10,
+          "frame": 481,
+          "time_s": 16.03,
+          "knee_deg_lr": [64, 71],
+          "pelvis_pitch_deg": 10
+        }
+      }
+    },
+    "carry": {
+      "when": "The entire file is outside the compartment.",
+      "guidance": "Pivot to the adjacent office desk. Rotate the file so its broad face can lie flat beside the desk items.",
+      "next": "release",
+      "recovery": {
+        "when": "The file edge contacts a neighboring object.",
+        "to": "carry",
+        "guidance": "Raise and realign over an unobstructed patch of the target desk."
+      },
+      "examples": {
+        "A": {
+          "tile": 12,
+          "frame": 515,
+          "time_s": 17.17,
+          "knee_deg_lr": [17, 10],
+          "pelvis_pitch_deg": 3
+        },
+        "B": {
+          "tile": 12,
+          "frame": 601,
+          "time_s": 20.03,
+          "knee_deg_lr": [18, 22],
+          "pelvis_pitch_deg": 3
+        }
+      }
+    },
+    "release": {
+      "when": "The broad face is supported by the intended desk.",
+      "guidance": "Ease the grip open and slide the fingers clear of the lower edge. Keep the file on the desktop.",
+      "next": "clear",
+      "recovery": {
+        "when": "The file starts tipping over the edge.",
+        "to": "carry",
+        "guidance": "Keep support and move the center farther onto the desk."
+      },
+      "examples": {
+        "A": {
+          "tile": 14,
+          "frame": 575,
+          "time_s": 19.17,
+          "knee_deg_lr": [21, 21],
+          "pelvis_pitch_deg": 10
+        },
+        "B": {
+          "tile": 15,
+          "frame": 691,
+          "time_s": 23.03,
+          "knee_deg_lr": [22, 17],
+          "pelvis_pitch_deg": 2
+        }
+      }
+    },
+    "clear": {
+      "when": "The file is resting independently on the desk.",
+      "guidance": "Withdraw the hand, maintain clearance and let the box settle fully.",
+      "next": null,
+      "recovery": {
+        "when": "The box moves with the wrist.",
+        "to": "release",
+        "guidance": "Lower and free any trapped fingertips."
+      },
+      "examples": {
+        "A": {
+          "tile": 16,
+          "frame": 618,
+          "time_s": 20.6,
+          "knee_deg_lr": [16, 9],
+          "pelvis_pitch_deg": 1
+        },
+        "B": {
+          "tile": 16,
+          "frame": 721,
+          "time_s": 24.03,
+          "knee_deg_lr": [18, 12],
+          "pelvis_pitch_deg": 1
+        }
+      }
+    }
+  }
+}

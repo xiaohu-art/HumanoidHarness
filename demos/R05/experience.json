@@ -1,0 +1,167 @@
+{
+  "task": "R05",
+  "entry": "locate",
+  "sources": {
+    "A": "episode_000000",
+    "B": "episode_000001"
+  },
+  "recovery_origin": "inferred",
+  "nodes": {
+    "locate": {
+      "when": "The retail shelf near checkout holds both drinks and boxed products.",
+      "guidance": "Identify the designated box and align with its exposed side. Lower the pelvis to match the shelf opening.",
+      "next": "grip",
+      "recovery": {
+        "when": "The palm would hit the shelf above.",
+        "to": "locate",
+        "guidance": "Match the forearm height to the opening before reaching in."
+      },
+      "examples": {
+        "A": {
+          "tile": 5,
+          "frame": 439,
+          "time_s": 14.63,
+          "knee_deg_lr": [59, 57],
+          "pelvis_pitch_deg": 7
+        },
+        "B": {
+          "tile": 4,
+          "frame": 148,
+          "time_s": 4.93,
+          "knee_deg_lr": [30, 19],
+          "pelvis_pitch_deg": 16
+        }
+      }
+    },
+    "grip": {
+      "when": "The box is reachable between the shelf panels.",
+      "guidance": "Place the right hand around the narrow vertical edge, thumb opposing the fingers across the printed faces.",
+      "next": "extract",
+      "recovery": {
+        "when": "The fingers close on a corner and the box rotates.",
+        "to": "locate",
+        "guidance": "Bring the palm deeper onto the side panel."
+      },
+      "examples": {
+        "A": {
+          "tile": 10,
+          "frame": 1058,
+          "time_s": 35.27,
+          "knee_deg_lr": [68, 65],
+          "pelvis_pitch_deg": 3
+        },
+        "B": {
+          "tile": 6,
+          "frame": 241,
+          "time_s": 8.03,
+          "knee_deg_lr": [32, 29],
+          "pelvis_pitch_deg": 22
+        }
+      }
+    },
+    "extract": {
+      "when": "The right hand has purchase on the box.",
+      "guidance": "Draw the package along the shelf toward the body. Rise only after its top is clear of the shelf above.",
+      "next": "carry",
+      "recovery": {
+        "when": "The top catches on the upper panel.",
+        "to": "grip",
+        "guidance": "Lower the hand to align with the shelf and pull outward first."
+      },
+      "examples": {
+        "A": {
+          "tile": 11,
+          "frame": 1171,
+          "time_s": 39.03,
+          "knee_deg_lr": [58, 69],
+          "pelvis_pitch_deg": 1
+        },
+        "B": {
+          "tile": 8,
+          "frame": 298,
+          "time_s": 9.93,
+          "knee_deg_lr": [24, 33],
+          "pelvis_pitch_deg": 12
+        }
+      }
+    },
+    "carry": {
+      "when": "The box is entirely outside the shelf.",
+      "guidance": "Turn toward the adjacent checkout counter and bring the base past its edge, keeping the scanner area clear.",
+      "next": "release",
+      "recovery": {
+        "when": "The package slips before clearing the counter.",
+        "to": "grip",
+        "guidance": "Regain the side grasp at the box's new position."
+      },
+      "examples": {
+        "A": {
+          "tile": 13,
+          "frame": 1463,
+          "time_s": 48.77,
+          "knee_deg_lr": [16, 21],
+          "pelvis_pitch_deg": 0
+        },
+        "B": {
+          "tile": 10,
+          "frame": 397,
+          "time_s": 13.23,
+          "knee_deg_lr": [43, 19],
+          "pelvis_pitch_deg": -5
+        }
+      }
+    },
+    "release": {
+      "when": "The package is above clear checkout space.",
+      "guidance": "Lower to the countertop and open the right hand. Let the full package rest on the white surface.",
+      "next": "settle",
+      "recovery": {
+        "when": "An edge overhangs the counter.",
+        "to": "carry",
+        "guidance": "Lift just clear of the edge and translate inward before releasing."
+      },
+      "examples": {
+        "A": {
+          "tile": 15,
+          "frame": 1726,
+          "time_s": 57.53,
+          "knee_deg_lr": [22, 10],
+          "pelvis_pitch_deg": -5
+        },
+        "B": {
+          "tile": 15,
+          "frame": 565,
+          "time_s": 18.83,
+          "knee_deg_lr": [15, 9],
+          "pelvis_pitch_deg": 1
+        }
+      }
+    },
+    "settle": {
+      "when": "The counter supports the package.",
+      "guidance": "Remove the hand sideways and leave the box stably supported.",
+      "next": null,
+      "recovery": {
+        "when": "A finger still pulls on the package.",
+        "to": "release",
+        "guidance": "Open fully while the package rests on the counter."
+      },
+      "examples": {
+        "A": {
+          "tile": 16,
+          "frame": 1756,
+          "time_s": 58.53,
+          "knee_deg_lr": [21, 11],
+          "pelvis_pitch_deg": -4
+        },
+        "B": {
+          "tile": 16,
+          "frame": 595,
+          "time_s": 19.83,
+          "knee_deg_lr": [15, 9],
+          "pelvis_pitch_deg": 0
+        }
+      }
+    }
+  }
+}

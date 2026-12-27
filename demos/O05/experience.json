@@ -1,0 +1,141 @@
+{
+  "task": "O05",
+  "entry": "face",
+  "sources": {
+    "A": "episode_000000",
+    "B": "episode_000001"
+  },
+  "recovery_origin": "inferred",
+  "nodes": {
+    "face": {
+      "when": "The green basket is on the three-drawer cabinet.",
+      "guidance": "Square up to the open top with the hips centered and both arms outside the basket walls. Locate the table with three green chairs.",
+      "next": "grasp",
+      "recovery": {
+        "when": "One grip is beyond reach.",
+        "to": "face",
+        "guidance": "Align the torso with the midpoint between the cutouts."
+      },
+      "examples": {
+        "A": {
+          "tile": 3,
+          "frame": 374,
+          "time_s": 12.47,
+          "knee_deg_lr": [75, 75],
+          "pelvis_pitch_deg": 10
+        },
+        "B": {
+          "tile": 4,
+          "frame": 503,
+          "time_s": 16.77,
+          "knee_deg_lr": [21, 21],
+          "pelvis_pitch_deg": -1
+        }
+      }
+    },
+    "grasp": {
+      "when": "Both side cutouts or rims are accessible.",
+      "guidance": "Flex the knees to bring both wrists to the side openings. Engage the left and right grips together and raise the base clear.",
+      "next": "carry",
+      "recovery": {
+        "when": "One rim rises before the other.",
+        "to": "face",
+        "guidance": "Set the low end back on support and even out the two grips."
+      },
+      "examples": {
+        "A": {
+          "tile": 7,
+          "frame": 926,
+          "time_s": 30.87,
+          "knee_deg_lr": [23, 19],
+          "pelvis_pitch_deg": 4
+        },
+        "B": {
+          "tile": 8,
+          "frame": 1007,
+          "time_s": 33.57,
+          "knee_deg_lr": [59, 62],
+          "pelvis_pitch_deg": 26
+        }
+      }
+    },
+    "carry": {
+      "when": "The basket is lifted level with both hands.",
+      "guidance": "Draw the basket close and turn toward the meeting table. Use the edges of the view to steer around the chairs.",
+      "next": "seat",
+      "recovery": {
+        "when": "The rim slips on one side.",
+        "to": "grasp",
+        "guidance": "Recover symmetric support before stepping farther."
+      },
+      "examples": {
+        "A": {
+          "tile": 9,
+          "frame": 1308,
+          "time_s": 43.6,
+          "knee_deg_lr": [18, 12],
+          "pelvis_pitch_deg": -4
+        },
+        "B": {
+          "tile": 11,
+          "frame": 1343,
+          "time_s": 44.77,
+          "knee_deg_lr": [66, 31],
+          "pelvis_pitch_deg": -6
+        }
+      }
+    },
+    "seat": {
+      "when": "The tabletop between the green chairs is within reach.",
+      "guidance": "Move the base past the table edge and lower evenly. Keep the forearms outside the walls.",
+      "next": "release",
+      "recovery": {
+        "when": "A lower corner hits the near edge.",
+        "to": "carry",
+        "guidance": "Raise both sides together and move the base farther over the top."
+      },
+      "examples": {
+        "A": {
+          "tile": 13,
+          "frame": 2151,
+          "time_s": 71.7,
+          "knee_deg_lr": [13, 11],
+          "pelvis_pitch_deg": 0
+        },
+        "B": {
+          "tile": 13,
+          "frame": 1645,
+          "time_s": 54.83,
+          "knee_deg_lr": [11, 15],
+          "pelvis_pitch_deg": -3
+        }
+      }
+    },
+    "release": {
+      "when": "The meeting table supports the green basket.",
+      "guidance": "Unhook both sides and withdraw without snagging either cutout. Keep the basket still for at least one second.",
+      "next": null,
+      "recovery": {
+        "when": "The basket rotates with a hand.",
+        "to": "seat",
+        "guidance": "Unload the caught side and separate the palms from the rim."
+      },
+      "examples": {
+        "A": {
+          "tile": 16,
+          "frame": 2243,
+          "time_s": 74.77,
+          "knee_deg_lr": [16, 11],
+          "pelvis_pitch_deg": 0
+        },
+        "B": {
+          "tile": 16,
+          "frame": 2014,
+          "time_s": 67.13,
+          "knee_deg_lr": [12, 14],
+          "pelvis_pitch_deg": -4
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+# Local rollouts and temporary recordings
+/rollouts/
+/datasets/
+/.branch-*/
+/.h06-*/
+.collect-*/
+
+# Only track per-task experience graphs
+/demos/**
+!/demos/*/
+!/demos/*/experience.json
+
+# Python and build artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Local model files
+/checkpoints/
+/weights/
+*.onnx
+*.safetensors
+*.ckpt
+*.pth
+*.pt
+
+# Local credentials and settings
+.env
+.env.*
+!.env.example
+.codex/
+auth.json
+*.pem
+*.key
+
+# Logs and editors
+*.log
+.vscode/
+.idea/
+.DS_Store

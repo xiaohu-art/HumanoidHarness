@@ -1,0 +1,167 @@
+{
+  "task": "I03",
+  "entry": "locate",
+  "sources": {
+    "A": "episode_000000",
+    "B": "episode_000001"
+  },
+  "recovery_origin": "inferred",
+  "nodes": {
+    "locate": {
+      "when": "The target part still lies among the source trays.",
+      "guidance": "Find a bridge-shaped bracket in source bin 6. Approach the exposed bridge from above with the right hand between the tray walls.",
+      "next": "pick",
+      "recovery": {
+        "when": "The selected tray does not match the part shape.",
+        "to": "locate",
+        "guidance": "Scan along the workbench and identify a single exposed part before reaching."
+      },
+      "examples": {
+        "A": {
+          "tile": 2,
+          "frame": 61,
+          "time_s": 2.03,
+          "knee_deg_lr": [23, 43],
+          "pelvis_pitch_deg": -4
+        },
+        "B": {
+          "tile": 3,
+          "frame": 148,
+          "time_s": 4.93,
+          "knee_deg_lr": [9, 12],
+          "pelvis_pitch_deg": -5
+        }
+      }
+    },
+    "pick": {
+      "when": "One bracket is accessible and the hand is empty.",
+      "guidance": "Curve the fingers across the raised crosspiece and close against the thumb, leaving both feet of the bracket free.",
+      "next": "extract",
+      "recovery": {
+        "when": "The fingers hit a tray wall or catch two parts.",
+        "to": "locate",
+        "guidance": "Reopen over the clear side of a single bracket."
+      },
+      "examples": {
+        "A": {
+          "tile": 4,
+          "frame": 164,
+          "time_s": 5.47,
+          "knee_deg_lr": [21, 10],
+          "pelvis_pitch_deg": -4
+        },
+        "B": {
+          "tile": 5,
+          "frame": 339,
+          "time_s": 11.3,
+          "knee_deg_lr": [13, 13],
+          "pelvis_pitch_deg": -4
+        }
+      }
+    },
+    "extract": {
+      "when": "The right hand has closed around the bracket.",
+      "guidance": "Raise both ends above the rim before retracting, keeping the projecting flanges clear of the divider.",
+      "next": "transfer",
+      "recovery": {
+        "when": "The part stays on the tray as the wrist lifts.",
+        "to": "pick",
+        "guidance": "Lower onto the exposed section and deepen the wrap."
+      },
+      "examples": {
+        "A": {
+          "tile": 6,
+          "frame": 246,
+          "time_s": 8.2,
+          "knee_deg_lr": [13, 11],
+          "pelvis_pitch_deg": -4
+        },
+        "B": {
+          "tile": 7,
+          "frame": 442,
+          "time_s": 14.73,
+          "knee_deg_lr": [14, 9],
+          "pelvis_pitch_deg": -3
+        }
+      }
+    },
+    "transfer": {
+      "when": "One bracket is moving with the hand above the tray.",
+      "guidance": "Turn with the part close to the palm. Approach the shallow receiving bin on the adjacent cart from its open side, clear of the push bar.",
+      "next": "deposit",
+      "recovery": {
+        "when": "The part separates from the hand.",
+        "to": "pick",
+        "guidance": "Locate the fallen part in live views and lower with the knees to grasp it where it rests."
+      },
+      "examples": {
+        "A": {
+          "tile": 10,
+          "frame": 492,
+          "time_s": 16.4,
+          "knee_deg_lr": [14, 16],
+          "pelvis_pitch_deg": -1
+        },
+        "B": {
+          "tile": 10,
+          "frame": 738,
+          "time_s": 24.6,
+          "knee_deg_lr": [13, 27],
+          "pelvis_pitch_deg": -2
+        }
+      }
+    },
+    "deposit": {
+      "when": "The right hand is over the cart's receiving bin.",
+      "guidance": "Center the entire bracket within the bin outline. Lower near the bottom and open the fingers without striking the rim.",
+      "next": "clear",
+      "recovery": {
+        "when": "An end projects outside the receiving bin.",
+        "to": "transfer",
+        "guidance": "Lift above the rim and adjust the wrist toward the bin center."
+      },
+      "examples": {
+        "A": {
+          "tile": 14,
+          "frame": 694,
+          "time_s": 23.13,
+          "knee_deg_lr": [14, 14],
+          "pelvis_pitch_deg": -1
+        },
+        "B": {
+          "tile": 13,
+          "frame": 841,
+          "time_s": 28.03,
+          "knee_deg_lr": [10, 12],
+          "pelvis_pitch_deg": -3
+        }
+      }
+    },
+    "clear": {
+      "when": "The bracket is inside the receiving bin.",
+      "guidance": "Withdraw upward, leaving the part independent of the fingers and stably supported for a full second.",
+      "next": null,
+      "recovery": {
+        "when": "The part hangs on the rim or follows the hand.",
+        "to": "deposit",
+        "guidance": "Lower inside the bin and free the trapped edge before opening wider."
+      },
+      "examples": {
+        "A": {
+          "tile": 16,
+          "frame": 738,
+          "time_s": 24.6,
+          "knee_deg_lr": [13, 15],
+          "pelvis_pitch_deg": -1
+        },
+        "B": {
+          "tile": 16,
+          "frame": 885,
+          "time_s": 29.5,
+          "knee_deg_lr": [18, 22],
+          "pelvis_pitch_deg": -3
+        }
+      }
+    }
+  }
+}

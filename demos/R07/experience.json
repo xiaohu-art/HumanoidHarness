@@ -1,0 +1,167 @@
+{
+  "task": "R07",
+  "entry": "approach",
+  "sources": {
+    "A": "episode_000000",
+    "B": "episode_000001"
+  },
+  "recovery_origin": "inferred",
+  "nodes": {
+    "approach": {
+      "when": "The floor basket and raised handle are visible near the counter.",
+      "guidance": "Bring the left shoulder alongside the handle. Leave an open path to turn toward the checkout stand.",
+      "next": "hook",
+      "recovery": {
+        "when": "The arm is stretched diagonally across the basket.",
+        "to": "approach",
+        "guidance": "Align the feet beside the handle before lowering."
+      },
+      "examples": {
+        "A": {
+          "tile": 3,
+          "frame": 260,
+          "time_s": 8.67,
+          "knee_deg_lr": [22, 16],
+          "pelvis_pitch_deg": 15
+        },
+        "B": {
+          "tile": 2,
+          "frame": 127,
+          "time_s": 4.23,
+          "knee_deg_lr": [43, 46],
+          "pelvis_pitch_deg": 28
+        }
+      }
+    },
+    "hook": {
+      "when": "The horizontal handle is directly below the reaching hand.",
+      "guidance": "Flex both knees, hinge forward and wrap the left fingers under the raised bar with the thumb above.",
+      "next": "lift",
+      "recovery": {
+        "when": "The handle swings away or the fingers touch only the top.",
+        "to": "approach",
+        "guidance": "Recenter over the bar and close from underneath."
+      },
+      "examples": {
+        "A": {
+          "tile": 5,
+          "frame": 491,
+          "time_s": 16.37,
+          "knee_deg_lr": [78, 59],
+          "pelvis_pitch_deg": 36
+        },
+        "B": {
+          "tile": 5,
+          "frame": 290,
+          "time_s": 9.67,
+          "knee_deg_lr": [60, 70],
+          "pelvis_pitch_deg": 39
+        }
+      }
+    },
+    "lift": {
+      "when": "The handle is enclosed and beginning to take weight.",
+      "guidance": "Stand through both legs as the left hand lifts. Let the basket hang below the handle, clear of the floor.",
+      "next": "carry",
+      "recovery": {
+        "when": "Only the handle rotates and the load stays down.",
+        "to": "hook",
+        "guidance": "Recover a secure hook near the center before extending the legs."
+      },
+      "examples": {
+        "A": {
+          "tile": 7,
+          "frame": 520,
+          "time_s": 17.33,
+          "knee_deg_lr": [70, 59],
+          "pelvis_pitch_deg": 21
+        },
+        "B": {
+          "tile": 6,
+          "frame": 301,
+          "time_s": 10.03,
+          "knee_deg_lr": [67, 75],
+          "pelvis_pitch_deg": 37
+        }
+      }
+    },
+    "carry": {
+      "when": "The entire basket is suspended.",
+      "guidance": "Turn to the checkout counter. Raise the bottom beyond the counter lip, keeping the basket away from the scanner and monitor.",
+      "next": "place",
+      "recovery": {
+        "when": "The base catches the counter face.",
+        "to": "lift",
+        "guidance": "Recover upward clearance before moving the basket inward."
+      },
+      "examples": {
+        "A": {
+          "tile": 9,
+          "frame": 780,
+          "time_s": 26.0,
+          "knee_deg_lr": [10, 23],
+          "pelvis_pitch_deg": -3
+        },
+        "B": {
+          "tile": 9,
+          "frame": 761,
+          "time_s": 25.37,
+          "knee_deg_lr": [25, 22],
+          "pelvis_pitch_deg": 2
+        }
+      }
+    },
+    "place": {
+      "when": "The bottom clears the checkout worktop.",
+      "guidance": "Guide the body of the basket well onto the flat surface while keeping hold of the bar. Lower until the handle unloads.",
+      "next": "release",
+      "recovery": {
+        "when": "A corner still hangs off the near edge.",
+        "to": "carry",
+        "guidance": "Maintain the grip and shift the bottom farther over the counter."
+      },
+      "examples": {
+        "A": {
+          "tile": 12,
+          "frame": 1155,
+          "time_s": 38.5,
+          "knee_deg_lr": [11, 15],
+          "pelvis_pitch_deg": -5
+        },
+        "B": {
+          "tile": 12,
+          "frame": 1229,
+          "time_s": 40.97,
+          "knee_deg_lr": [11, 14],
+          "pelvis_pitch_deg": 0
+        }
+      }
+    },
+    "release": {
+      "when": "The counter supports the basket independently.",
+      "guidance": "Open the hand, lift the fingers clear of the bar and allow the basket and handle to stop moving without nudging them.",
+      "next": null,
+      "recovery": {
+        "when": "The basket follows the hand or rocks on an edge.",
+        "to": "place",
+        "guidance": "Ease the base onto the counter and remove any remaining tension in the handle."
+      },
+      "examples": {
+        "A": {
+          "tile": 15,
+          "frame": 1530,
+          "time_s": 51.0,
+          "knee_deg_lr": [10, 8],
+          "pelvis_pitch_deg": -2
+        },
+        "B": {
+          "tile": 15,
+          "frame": 1492,
+          "time_s": 49.73,
+          "knee_deg_lr": [17, 15],
+          "pelvis_pitch_deg": -2
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "task": "O09",
+  "entry": "pick",
+  "sources": {
+    "A": "episode_000000",
+    "B": "episode_000001"
+  },
+  "recovery_origin": "inferred",
+  "nodes": {
+    "pick": {
+      "when": "The green eraser is on the desk near the board.",
+      "guidance": "Close the right hand around the narrow edges of the eraser, keeping the wiping face free.",
+      "next": "align",
+      "recovery": {
+        "when": "The eraser slides on the desk.",
+        "to": "pick",
+        "guidance": "Bring the fingers down to either side and oppose the thumb."
+      },
+      "examples": {
+        "A": {
+          "tile": 4,
+          "frame": 179,
+          "time_s": 5.97,
+          "knee_deg_lr": [42, 34],
+          "pelvis_pitch_deg": 17
+        },
+        "B": {
+          "tile": 4,
+          "frame": 191,
+          "time_s": 6.37,
+          "knee_deg_lr": [52, 34],
+          "pelvis_pitch_deg": 21
+        }
+      }
+    },
+    "align": {
+      "when": "The eraser is held and the word Robot is visible.",
+      "guidance": "Turn from the desk to the board. Rotate the broad face parallel to the letters and bring it flat against the writing.",
+      "next": "wipe",
+      "recovery": {
+        "when": "Only an edge makes contact.",
+        "to": "align",
+        "guidance": "Adjust wrist pitch and roll until the face sits flush."
+      },
+      "examples": {
+        "A": {
+          "tile": 6,
+          "frame": 354,
+          "time_s": 11.8,
+          "knee_deg_lr": [24, 23],
+          "pelvis_pitch_deg": 7
+        },
+        "B": {
+          "tile": 7,
+          "frame": 433,
+          "time_s": 14.43,
+          "knee_deg_lr": [39, 34],
+          "pelvis_pitch_deg": -2
+        }
+      }
+    },
+    "wipe": {
+      "when": "The wiping face touches the lettering.",
+      "guidance": "Sweep across the strokes with overlapping passes. Use knee bend and shoulder height to follow the line while maintaining light pressure.",
+      "next": "touch_up",
+      "recovery": {
+        "when": "No ink disappears during a stroke.",
+        "to": "align",
+        "guidance": "Reestablish broad contact before another sweep."
+      },
+      "examples": {
+        "A": {
+          "tile": 9,
+          "frame": 708,
+          "time_s": 23.6,
+          "knee_deg_lr": [63, 51],
+          "pelvis_pitch_deg": 4
+        },
+        "B": {
+          "tile": 10,
+          "frame": 621,
+          "time_s": 20.7,
+          "knee_deg_lr": [56, 52],
+          "pelvis_pitch_deg": -5
+        }
+      }
+    },
+    "touch_up": {
+      "when": "Only scattered fragments of the letters remain.",
+      "guidance": "Expose the writing by moving the wrist aside. Return the eraser face to each visible remnant with a short pass.",
+      "next": "inspect",
+      "recovery": {
+        "when": "A connected run of letters remains.",
+        "to": "wipe",
+        "guidance": "Sweep the remaining run with overlapping contact."
+      },
+      "examples": {
+        "A": {
+          "tile": 12,
+          "frame": 1061,
+          "time_s": 35.37,
+          "knee_deg_lr": [22, 21],
+          "pelvis_pitch_deg": -2
+        },
+        "B": {
+          "tile": 14,
+          "frame": 939,
+          "time_s": 31.3,
+          "knee_deg_lr": [28, 19],
+          "pelvis_pitch_deg": 1
+        }
+      }
+    },
+    "inspect": {
+      "when": "The word appears erased.",
+      "guidance": "Move the eraser away from the written area and inspect the whole line, including the formerly occluded ends.",
+      "next": null,
+      "recovery": {
+        "when": "A dark stroke remains visible.",
+        "to": "touch_up",
+        "guidance": "Approach that stroke with the wiping face flat."
+      },
+      "examples": {
+        "A": {
+          "tile": 16,
+          "frame": 1415,
+          "time_s": 47.17,
+          "knee_deg_lr": [76, 71],
+          "pelvis_pitch_deg": -3
+        },
+        "B": {
+          "tile": 16,
+          "frame": 1041,
+          "time_s": 34.7,
+          "knee_deg_lr": [24, 18],
+          "pelvis_pitch_deg": -1
+        }
+      }
+    }
+  }
+}

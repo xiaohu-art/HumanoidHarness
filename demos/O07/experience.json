@@ -1,0 +1,141 @@
+{
+  "task": "O07",
+  "entry": "line_up",
+  "sources": {
+    "A": "episode_000000",
+    "B": "episode_000001"
+  },
+  "recovery_origin": "inferred",
+  "nodes": {
+    "line_up": {
+      "when": "The caster chair is at the window-side desk.",
+      "guidance": "Stand behind the backrest. Bring both arms forward to opposite top corners with room to pull the chair away from its desk.",
+      "next": "control",
+      "recovery": {
+        "when": "The hands approach from one side only.",
+        "to": "line_up",
+        "guidance": "Center the chest behind the chair and equalize reach."
+      },
+      "examples": {
+        "A": {
+          "tile": 2,
+          "frame": 59,
+          "time_s": 1.97,
+          "knee_deg_lr": [10, 11],
+          "pelvis_pitch_deg": -3
+        },
+        "B": {
+          "tile": 2,
+          "frame": 102,
+          "time_s": 3.4,
+          "knee_deg_lr": [21, 32],
+          "pelvis_pitch_deg": -1
+        }
+      }
+    },
+    "control": {
+      "when": "Both hands reach the top edge.",
+      "guidance": "Engage both sides of the backrest. Draw the chair clear of the origin desk before steering its swiveling base.",
+      "next": "steer",
+      "recovery": {
+        "when": "The seat swivels without rolling clear.",
+        "to": "line_up",
+        "guidance": "Shift the body onto the path of the caster base and regain symmetric contact."
+      },
+      "examples": {
+        "A": {
+          "tile": 6,
+          "frame": 202,
+          "time_s": 6.73,
+          "knee_deg_lr": [12, 9],
+          "pelvis_pitch_deg": 2
+        },
+        "B": {
+          "tile": 6,
+          "frame": 396,
+          "time_s": 13.2,
+          "knee_deg_lr": [22, 28],
+          "pelvis_pitch_deg": 3
+        }
+      }
+    },
+    "steer": {
+      "when": "The chair rolls freely and the other desk is visible.",
+      "guidance": "Walk behind the chair, turning the backrest with differential pressure. Guide the base toward the other workstation.",
+      "next": "brake",
+      "recovery": {
+        "when": "The chair turns away or a caster catches furniture.",
+        "to": "control",
+        "guidance": "Ease back, reorient the wheels and restore even pressure."
+      },
+      "examples": {
+        "A": {
+          "tile": 10,
+          "frame": 415,
+          "time_s": 13.83,
+          "knee_deg_lr": [15, 18],
+          "pelvis_pitch_deg": -3
+        },
+        "B": {
+          "tile": 10,
+          "frame": 613,
+          "time_s": 20.43,
+          "knee_deg_lr": [21, 22],
+          "pelvis_pitch_deg": -3
+        }
+      }
+    },
+    "brake": {
+      "when": "The destination desk is directly ahead of the chair.",
+      "guidance": "Reduce the step length and center the chair in front of the desk, holding the backrest while the wheels slow.",
+      "next": "park",
+      "recovery": {
+        "when": "The base is off center or the chair faces away.",
+        "to": "steer",
+        "guidance": "Make a short steering correction while maintaining both contacts."
+      },
+      "examples": {
+        "A": {
+          "tile": 13,
+          "frame": 594,
+          "time_s": 19.8,
+          "knee_deg_lr": [19, 35],
+          "pelvis_pitch_deg": -4
+        },
+        "B": {
+          "tile": 13,
+          "frame": 1022,
+          "time_s": 34.07,
+          "knee_deg_lr": [55, 27],
+          "pelvis_pitch_deg": -11
+        }
+      }
+    },
+    "park": {
+      "when": "The chair is in position and nearly motionless.",
+      "guidance": "Reduce pressure symmetrically, clear both hands and monitor the base against the desk.",
+      "next": null,
+      "recovery": {
+        "when": "The chair rolls after the hands lift.",
+        "to": "brake",
+        "guidance": "Recontact the backrest and arrest the roll before withdrawing."
+      },
+      "examples": {
+        "A": {
+          "tile": 16,
+          "frame": 713,
+          "time_s": 23.77,
+          "knee_deg_lr": [12, 15],
+          "pelvis_pitch_deg": -4
+        },
+        "B": {
+          "tile": 16,
+          "frame": 1226,
+          "time_s": 40.87,
+          "knee_deg_lr": [18, 24],
+          "pelvis_pitch_deg": -6
+        }
+      }
+    }
+  }
+}

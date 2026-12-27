@@ -1,0 +1,167 @@
+{
+  "task": "R09",
+  "entry": "locate",
+  "sources": {
+    "A": "episode_000000",
+    "B": "episode_000001"
+  },
+  "recovery_origin": "inferred",
+  "nodes": {
+    "locate": {
+      "when": "The designated box is on the lowest shelf.",
+      "guidance": "Face the front of the package and center the stance for a deep squat with both arms free.",
+      "next": "crouch",
+      "recovery": {
+        "when": "The shelf edge obscures the product.",
+        "to": "locate",
+        "guidance": "Lower the viewpoint and identify the target among neighboring boxes."
+      },
+      "examples": {
+        "A": {
+          "tile": 2,
+          "frame": 109,
+          "time_s": 3.63,
+          "knee_deg_lr": [27, 18],
+          "pelvis_pitch_deg": 0
+        },
+        "B": {
+          "tile": 2,
+          "frame": 246,
+          "time_s": 8.2,
+          "knee_deg_lr": [112, 119],
+          "pelvis_pitch_deg": 4
+        }
+      }
+    },
+    "crouch": {
+      "when": "The box is centered close to floor level.",
+      "guidance": "Lower through both knees and hips. Bring both hands to opposing exposed edges below the shelf above.",
+      "next": "extract",
+      "recovery": {
+        "when": "Only the printed front face is reachable.",
+        "to": "crouch",
+        "guidance": "Match the opening height and align the fingers with the two narrow edges."
+      },
+      "examples": {
+        "A": {
+          "tile": 4,
+          "frame": 357,
+          "time_s": 11.9,
+          "knee_deg_lr": [144, 148],
+          "pelvis_pitch_deg": 24
+        },
+        "B": {
+          "tile": 3,
+          "frame": 430,
+          "time_s": 14.33,
+          "knee_deg_lr": [139, 139],
+          "pelvis_pitch_deg": 35
+        }
+      }
+    },
+    "extract": {
+      "when": "Both hands can guide the thin package out of its row.",
+      "guidance": "Support both sides and draw the package straight past the shelf lip. Keep it low until the back edge clears.",
+      "next": "rise",
+      "recovery": {
+        "when": "The top catches or a nearby product moves.",
+        "to": "crouch",
+        "guidance": "Recenter on the selected package and pull horizontally before lifting."
+      },
+      "examples": {
+        "A": {
+          "tile": 6,
+          "frame": 520,
+          "time_s": 17.33,
+          "knee_deg_lr": [139, 140],
+          "pelvis_pitch_deg": 38
+        },
+        "B": {
+          "tile": 5,
+          "frame": 481,
+          "time_s": 16.03,
+          "knee_deg_lr": [138, 135],
+          "pelvis_pitch_deg": 42
+        }
+      }
+    },
+    "rise": {
+      "when": "The whole package has cleared the shelving.",
+      "guidance": "Rise through the legs with the package supported between the hands. Turn toward the basket against the wall.",
+      "next": "insert",
+      "recovery": {
+        "when": "The package slips as the body rises.",
+        "to": "extract",
+        "guidance": "Reestablish side support while still low before continuing to stand."
+      },
+      "examples": {
+        "A": {
+          "tile": 9,
+          "frame": 874,
+          "time_s": 29.13,
+          "knee_deg_lr": [21, 23],
+          "pelvis_pitch_deg": 0
+        },
+        "B": {
+          "tile": 8,
+          "frame": 738,
+          "time_s": 24.6,
+          "knee_deg_lr": [12, 19],
+          "pelvis_pitch_deg": -1
+        }
+      }
+    },
+    "insert": {
+      "when": "The package is above the wall-side basket.",
+      "guidance": "Angle one end down past the handle. Transfer support to the right hand as clearance permits and guide the box through the opening.",
+      "next": "release",
+      "recovery": {
+        "when": "The long edge lies across the handle.",
+        "to": "rise",
+        "guidance": "Lift clear, rotate the narrow end toward the open space and try again."
+      },
+      "examples": {
+        "A": {
+          "tile": 11,
+          "frame": 1146,
+          "time_s": 38.2,
+          "knee_deg_lr": [28, 23],
+          "pelvis_pitch_deg": 7
+        },
+        "B": {
+          "tile": 11,
+          "frame": 983,
+          "time_s": 32.77,
+          "knee_deg_lr": [13, 16],
+          "pelvis_pitch_deg": 0
+        }
+      }
+    },
+    "release": {
+      "when": "The box lies inside the basket walls.",
+      "guidance": "Release the remaining grip and retract above the rim. Let the package settle inside.",
+      "next": null,
+      "recovery": {
+        "when": "The package catches on the basket edge.",
+        "to": "insert",
+        "guidance": "Recover the exposed end and lower it inside the rim."
+      },
+      "examples": {
+        "A": {
+          "tile": 14,
+          "frame": 1212,
+          "time_s": 40.4,
+          "knee_deg_lr": [14, 12],
+          "pelvis_pitch_deg": 0
+        },
+        "B": {
+          "tile": 15,
+          "frame": 1445,
+          "time_s": 48.17,
+          "knee_deg_lr": [36, 26],
+          "pelvis_pitch_deg": 3
+        }
+      }
+    }
+  }
+}

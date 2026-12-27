@@ -1,0 +1,115 @@
+{
+  "task": "H04",
+  "entry": "lower",
+  "sources": {
+    "A": "episode_000000",
+    "B": "episode_000001"
+  },
+  "recovery_origin": "inferred",
+  "nodes": {
+    "lower": {
+      "when": "The circular washer door is closed and below hand height.",
+      "guidance": "Move slightly to one side of the door swing. Flex both knees and incline the torso to bring the right hand level with the free rim.",
+      "next": "hook",
+      "recovery": {
+        "when": "The arm is at full extension above the rim.",
+        "to": "lower",
+        "guidance": "Lower the pelvis farther with the feet planted and keep space for the opening door."
+      },
+      "examples": {
+        "A": {
+          "tile": 4,
+          "frame": 87,
+          "time_s": 2.9,
+          "knee_deg_lr": [59, 56],
+          "pelvis_pitch_deg": 30
+        },
+        "B": {
+          "tile": 5,
+          "frame": 103,
+          "time_s": 3.43,
+          "knee_deg_lr": [54, 48],
+          "pelvis_pitch_deg": 28
+        }
+      }
+    },
+    "hook": {
+      "when": "The unhinged rim is within reach.",
+      "guidance": "Make direct right-hand contact with the door. Curl the fingers over the exposed rim and oppose them with the thumb.",
+      "next": "swing",
+      "recovery": {
+        "when": "The fingers slide along the glass.",
+        "to": "lower",
+        "guidance": "Move out to the raised outer rim before curling again."
+      },
+      "examples": {
+        "A": {
+          "tile": 11,
+          "frame": 231,
+          "time_s": 7.7,
+          "knee_deg_lr": [64, 64],
+          "pelvis_pitch_deg": 30
+        },
+        "B": {
+          "tile": 12,
+          "frame": 232,
+          "time_s": 7.73,
+          "knee_deg_lr": [67, 66],
+          "pelvis_pitch_deg": 25
+        }
+      }
+    },
+    "swing": {
+      "when": "The door edge starts to separate from the washer.",
+      "guidance": "Draw the right elbow back along the outward arc. Rise gradually as the door swings and keep the knees clear of its path.",
+      "next": "open",
+      "recovery": {
+        "when": "The wrist loses purchase and the gap stops growing.",
+        "to": "hook",
+        "guidance": "Recontact the free edge from its new angle."
+      },
+      "examples": {
+        "A": {
+          "tile": 13,
+          "frame": 289,
+          "time_s": 9.63,
+          "knee_deg_lr": [47, 42],
+          "pelvis_pitch_deg": 25
+        },
+        "B": {
+          "tile": 14,
+          "frame": 278,
+          "time_s": 9.27,
+          "knee_deg_lr": [52, 44],
+          "pelvis_pitch_deg": 21
+        }
+      }
+    },
+    "open": {
+      "when": "The drum opening is exposed and the door is swung clear.",
+      "guidance": "Reduce the pull smoothly and keep the opening stable, keeping the body outside the sweep.",
+      "next": null,
+      "recovery": {
+        "when": "The door swings back across the opening.",
+        "to": "swing",
+        "guidance": "Guide the rim outward again and reduce speed before letting it settle."
+      },
+      "examples": {
+        "A": {
+          "tile": 16,
+          "frame": 347,
+          "time_s": 11.57,
+          "knee_deg_lr": [44, 43],
+          "pelvis_pitch_deg": 18
+        },
+        "B": {
+          "tile": 16,
+          "frame": 308,
+          "time_s": 10.27,
+          "knee_deg_lr": [13, 15],
+          "pelvis_pitch_deg": 5
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "task": "O06",
+  "entry": "engage",
+  "sources": {
+    "A": "episode_000000",
+    "B": "episode_000001"
+  },
+  "recovery_origin": "inferred",
+  "nodes": {
+    "engage": {
+      "when": "The wooden printer cabinet has two closed drawer fronts.",
+      "guidance": "Face the right handle below the printer. Bend both knees and hook the right fingers around the horizontal bar.",
+      "next": "pull",
+      "recovery": {
+        "when": "The fingers press the drawer front instead.",
+        "to": "engage",
+        "guidance": "Lift clear of the face and curl around the exposed bar."
+      },
+      "examples": {
+        "A": {
+          "tile": 4,
+          "frame": 265,
+          "time_s": 8.83,
+          "knee_deg_lr": [30, 32],
+          "pelvis_pitch_deg": 25
+        },
+        "B": {
+          "tile": 4,
+          "frame": 246,
+          "time_s": 8.2,
+          "knee_deg_lr": [24, 31],
+          "pelvis_pitch_deg": 23
+        }
+      }
+    },
+    "pull": {
+      "when": "The fingers are engaged behind the handle.",
+      "guidance": "Draw the right elbow back and shift the body away from the cabinet with the drawer until the blue stapler is exposed.",
+      "next": "reach_inside",
+      "recovery": {
+        "when": "The drawer stops short or the fingers lose contact.",
+        "to": "engage",
+        "guidance": "Rehook the bar at its current location and leave room to step back."
+      },
+      "examples": {
+        "A": {
+          "tile": 6,
+          "frame": 319,
+          "time_s": 10.63,
+          "knee_deg_lr": [35, 35],
+          "pelvis_pitch_deg": 19
+        },
+        "B": {
+          "tile": 6,
+          "frame": 339,
+          "time_s": 11.3,
+          "knee_deg_lr": [20, 15],
+          "pelvis_pitch_deg": 10
+        }
+      }
+    },
+    "reach_inside": {
+      "when": "The blue stapler is visible in the open drawer.",
+      "guidance": "Let go of the handle, raise the wrist above the front panel, then descend over the stapler with the right fingers spread.",
+      "next": "grasp",
+      "recovery": {
+        "when": "The forearm hits the panel or pushes the drawer shut.",
+        "to": "pull",
+        "guidance": "Restore the opening, then bring the elbow higher for a steeper approach."
+      },
+      "examples": {
+        "A": {
+          "tile": 10,
+          "frame": 559,
+          "time_s": 18.63,
+          "knee_deg_lr": [19, 17],
+          "pelvis_pitch_deg": 2
+        },
+        "B": {
+          "tile": 10,
+          "frame": 592,
+          "time_s": 19.73,
+          "knee_deg_lr": [26, 18],
+          "pelvis_pitch_deg": 21
+        }
+      }
+    },
+    "grasp": {
+      "when": "The palm is above the blue stapler inside the drawer.",
+      "guidance": "Span the narrow sides around the middle. Bend the knees for depth, close firmly and lift straight above the panel.",
+      "next": "clear",
+      "recovery": {
+        "when": "The stapler slides beneath the fingers.",
+        "to": "reach_inside",
+        "guidance": "Open above its new center, lower around both sides and close again."
+      },
+      "examples": {
+        "A": {
+          "tile": 13,
+          "frame": 798,
+          "time_s": 26.6,
+          "knee_deg_lr": [29, 36],
+          "pelvis_pitch_deg": 33
+        },
+        "B": {
+          "tile": 13,
+          "frame": 847,
+          "time_s": 28.23,
+          "knee_deg_lr": [50, 45],
+          "pelvis_pitch_deg": 31
+        }
+      }
+    },
+    "clear": {
+      "when": "The stapler is rising above the drawer lip.",
+      "guidance": "Keep the grip as the knees extend. Draw the entire stapler outward beyond the drawer front.",
+      "next": "hold",
+      "recovery": {
+        "when": "The lower jaw clips the front panel.",
+        "to": "grasp",
+        "guidance": "Lift higher before pulling back."
+      },
+      "examples": {
+        "A": {
+          "tile": 14,
+          "frame": 824,
+          "time_s": 27.47,
+          "knee_deg_lr": [37, 37],
+          "pelvis_pitch_deg": 19
+        },
+        "B": {
+          "tile": 14,
+          "frame": 868,
+          "time_s": 28.93,
+          "knee_deg_lr": [51, 47],
+          "pelvis_pitch_deg": 33
+        }
+      }
+    },
+    "hold": {
+      "when": "The entire stapler is outside the drawer.",
+      "guidance": "Maintain the right grip and an upright, balanced stance for at least one second clear of the cabinet.",
+      "next": null,
+      "recovery": {
+        "when": "The stapler drifts back above the drawer.",
+        "to": "clear",
+        "guidance": "Move the held load outward and restore clearance."
+      },
+      "examples": {
+        "A": {
+          "tile": 16,
+          "frame": 958,
+          "time_s": 31.93,
+          "knee_deg_lr": [11, 11],
+          "pelvis_pitch_deg": -1
+        },
+        "B": {
+          "tile": 16,
+          "frame": 1016,
+          "time_s": 33.87,
+          "knee_deg_lr": [9, 10],
+          "pelvis_pitch_deg": -2
+        }
+      }
+    }
+  }
+}

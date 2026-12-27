@@ -1,0 +1,271 @@
+{
+  "task": "I09",
+  "entry": "first_part",
+  "sources": {
+    "A": "episode_000000",
+    "B": "episode_000001"
+  },
+  "recovery_origin": "inferred",
+  "nodes": {
+    "first_part": {
+      "when": "Three loose parts remain on the green table.",
+      "guidance": "Reach to the first accessible part with the right hand. Close across its body and lift it clear of the other two.",
+      "next": "first_drop",
+      "recovery": {
+        "when": "The part moves away from the fingers.",
+        "to": "first_part",
+        "guidance": "Approach across its shorter axis with the thumb opposite."
+      },
+      "examples": {
+        "A": {
+          "tile": 2,
+          "frame": 300,
+          "time_s": 10.0,
+          "knee_deg_lr": [21, 19],
+          "pelvis_pitch_deg": 20
+        },
+        "B": {
+          "tile": 2,
+          "frame": 210,
+          "time_s": 7.0,
+          "knee_deg_lr": [24, 21],
+          "pelvis_pitch_deg": 16
+        }
+      }
+    },
+    "first_drop": {
+      "when": "One part is held and the basket is empty.",
+      "guidance": "Clear the near wall of the blue basket, open the fingers over its interior and verify the first part remains inside.",
+      "next": "second_part",
+      "recovery": {
+        "when": "The part lands outside.",
+        "to": "first_part",
+        "guidance": "Locate the loose part and pick it up before advancing."
+      },
+      "examples": {
+        "A": {
+          "tile": 3,
+          "frame": 684,
+          "time_s": 22.8,
+          "knee_deg_lr": [13, 13],
+          "pelvis_pitch_deg": 0
+        },
+        "B": {
+          "tile": 3,
+          "frame": 480,
+          "time_s": 16.0,
+          "knee_deg_lr": [11, 8],
+          "pelvis_pitch_deg": -2
+        }
+      }
+    },
+    "second_part": {
+      "when": "One part is in the basket and two remain loose.",
+      "guidance": "Turn back to the next loose part, close the right hand around the middle and lift over the tabletop.",
+      "next": "second_drop",
+      "recovery": {
+        "when": "The part stays flat as the wrist rises.",
+        "to": "second_part",
+        "guidance": "Lower the fingers to its opposite edges before closing again."
+      },
+      "examples": {
+        "A": {
+          "tile": 4,
+          "frame": 1049,
+          "time_s": 34.97,
+          "knee_deg_lr": [19, 14],
+          "pelvis_pitch_deg": 11
+        },
+        "B": {
+          "tile": 4,
+          "frame": 924,
+          "time_s": 30.8,
+          "knee_deg_lr": [24, 16],
+          "pelvis_pitch_deg": 8
+        }
+      }
+    },
+    "second_drop": {
+      "when": "The second part moves with the wrist.",
+      "guidance": "Keep it above the basket wall until centered and release into a clear space beside the first part.",
+      "next": "third_part",
+      "recovery": {
+        "when": "The second part misses the opening.",
+        "to": "second_part",
+        "guidance": "Retrieve that part and restore the count."
+      },
+      "examples": {
+        "A": {
+          "tile": 5,
+          "frame": 1267,
+          "time_s": 42.23,
+          "knee_deg_lr": [22, 12],
+          "pelvis_pitch_deg": 2
+        },
+        "B": {
+          "tile": 7,
+          "frame": 1372,
+          "time_s": 45.73,
+          "knee_deg_lr": [10, 11],
+          "pelvis_pitch_deg": -1
+        }
+      }
+    },
+    "third_part": {
+      "when": "Two parts are inside and one remains loose.",
+      "guidance": "Approach the remaining part from above and wrap the right fingers across it, keeping it clear of the table lip.",
+      "next": "third_drop",
+      "recovery": {
+        "when": "The final part slips away.",
+        "to": "third_part",
+        "guidance": "Reorient the palm around its exposed edges and lift vertically."
+      },
+      "examples": {
+        "A": {
+          "tile": 8,
+          "frame": 1864,
+          "time_s": 62.13,
+          "knee_deg_lr": [25, 31],
+          "pelvis_pitch_deg": 12
+        },
+        "B": {
+          "tile": 8,
+          "frame": 1854,
+          "time_s": 61.8,
+          "knee_deg_lr": [27, 22],
+          "pelvis_pitch_deg": 9
+        }
+      }
+    },
+    "third_drop": {
+      "when": "The last loose part is held.",
+      "guidance": "Lower the final part inside the blue walls, let go and check that all three remain in the basket.",
+      "next": "basket",
+      "recovery": {
+        "when": "A part is still outside.",
+        "to": "third_part",
+        "guidance": "Pick up the missing piece before touching the basket."
+      },
+      "examples": {
+        "A": {
+          "tile": 9,
+          "frame": 2079,
+          "time_s": 69.3,
+          "knee_deg_lr": [17, 10],
+          "pelvis_pitch_deg": -2
+        },
+        "B": {
+          "tile": 9,
+          "frame": 2121,
+          "time_s": 70.7,
+          "knee_deg_lr": [13, 13],
+          "pelvis_pitch_deg": -1
+        }
+      }
+    },
+    "basket": {
+      "when": "The three parts are contained in the basket.",
+      "guidance": "Center the body, lower the hips and take both outside walls. Lift the loaded basket level and turn toward the two-tier cart.",
+      "next": "load_cart",
+      "recovery": {
+        "when": "One part spills out.",
+        "to": "third_part",
+        "guidance": "Return the basket to support and restore its contents."
+      },
+      "examples": {
+        "A": {
+          "tile": 11,
+          "frame": 2479,
+          "time_s": 82.63,
+          "knee_deg_lr": [48, 65],
+          "pelvis_pitch_deg": 7
+        },
+        "B": {
+          "tile": 11,
+          "frame": 3644,
+          "time_s": 121.47,
+          "knee_deg_lr": [69, 68],
+          "pelvis_pitch_deg": 10
+        }
+      }
+    },
+    "load_cart": {
+      "when": "Both hands support the basket and the cart top is reachable.",
+      "guidance": "Center the basket on the upper deck and release both walls while keeping the contents inside.",
+      "next": "push",
+      "recovery": {
+        "when": "The base catches the cart rail.",
+        "to": "basket",
+        "guidance": "Recover the bilateral grip and raise the bottom above the rail."
+      },
+      "examples": {
+        "A": {
+          "tile": 12,
+          "frame": 3190,
+          "time_s": 106.33,
+          "knee_deg_lr": [16, 10],
+          "pelvis_pitch_deg": -1
+        },
+        "B": {
+          "tile": 12,
+          "frame": 4153,
+          "time_s": 138.43,
+          "knee_deg_lr": [8, 19],
+          "pelvis_pitch_deg": 5
+        }
+      }
+    },
+    "push": {
+      "when": "The loaded basket is stable on the upper deck.",
+      "guidance": "Move behind the cart, take the horizontal bar in both hands and push toward the parts table with controlled steps.",
+      "next": "park",
+      "recovery": {
+        "when": "The basket slides against the deck edge.",
+        "to": "load_cart",
+        "guidance": "Brake and recenter the basket before driving onward."
+      },
+      "examples": {
+        "A": {
+          "tile": 14,
+          "frame": 3858,
+          "time_s": 128.6,
+          "knee_deg_lr": [17, 23],
+          "pelvis_pitch_deg": 5
+        },
+        "B": {
+          "tile": 14,
+          "frame": 4300,
+          "time_s": 143.33,
+          "knee_deg_lr": [29, 25],
+          "pelvis_pitch_deg": 1
+        }
+      }
+    },
+    "park": {
+      "when": "The loaded cart is beside the parts table.",
+      "guidance": "Brake with the bar, release gently and check that the cart and the three parts remain stable.",
+      "next": null,
+      "recovery": {
+        "when": "The cart is short of the table or drifting.",
+        "to": "push",
+        "guidance": "Reengage the handle and correct the final position."
+      },
+      "examples": {
+        "A": {
+          "tile": 16,
+          "frame": 4715,
+          "time_s": 157.17,
+          "knee_deg_lr": [9, 9],
+          "pelvis_pitch_deg": 2
+        },
+        "B": {
+          "tile": 16,
+          "frame": 5247,
+          "time_s": 174.9,
+          "knee_deg_lr": [10, 10],
+          "pelvis_pitch_deg": 1
+        }
+      }
+    }
+  }
+}

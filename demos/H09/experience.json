@@ -1,0 +1,141 @@
+{
+  "task": "H09",
+  "entry": "grip",
+  "sources": {
+    "A": "episode_000000",
+    "B": "episode_000001"
+  },
+  "recovery_origin": "inferred",
+  "nodes": {
+    "grip": {
+      "when": "The capped bottle is standing on the table.",
+      "guidance": "Approach its lower body from the side with the right hand. Wrap the fingers and thumb and lift clear of the table.",
+      "next": "position",
+      "recovery": {
+        "when": "The bottle rocks before lifting.",
+        "to": "grip",
+        "guidance": "Recenter the palm around the barrel and lift along its axis."
+      },
+      "examples": {
+        "A": {
+          "tile": 6,
+          "frame": 327,
+          "time_s": 10.9,
+          "knee_deg_lr": [30, 37],
+          "pelvis_pitch_deg": 12
+        },
+        "B": {
+          "tile": 6,
+          "frame": 342,
+          "time_s": 11.4,
+          "knee_deg_lr": [28, 28],
+          "pelvis_pitch_deg": 13
+        }
+      }
+    },
+    "position": {
+      "when": "The bottle is secure and the pedal bin is ahead.",
+      "guidance": "Keep the bottle clear of the lid. If the ego view cuts off the toes, angle the free wrist down to see the shoe and pedal together. Line up the foot with the tread and shift weight to the supporting leg.",
+      "next": "press",
+      "recovery": {
+        "when": "The foot would hit the bin body.",
+        "to": "position",
+        "guidance": "Shorten the step and align the toes with the projecting pedal."
+      },
+      "examples": {
+        "A": {
+          "tile": 8,
+          "frame": 490,
+          "time_s": 16.33,
+          "knee_deg_lr": [14, 15],
+          "pelvis_pitch_deg": 3
+        },
+        "B": {
+          "tile": 8,
+          "frame": 480,
+          "time_s": 16.0,
+          "knee_deg_lr": [22, 25],
+          "pelvis_pitch_deg": -1
+        }
+      }
+    },
+    "press": {
+      "when": "The toes can contact the pedal.",
+      "guidance": "Press the pedal with the foot while keeping the bottle clear. Maintain balance as the lid opens.",
+      "next": "insert",
+      "recovery": {
+        "when": "The lid remains closed.",
+        "to": "position",
+        "guidance": "Check the free wrist view for a gap or a sideways miss. Replant the support foot as needed, then bring the toes over the tread before pressing."
+      },
+      "examples": {
+        "A": {
+          "tile": 11,
+          "frame": 670,
+          "time_s": 22.33,
+          "knee_deg_lr": [28, 91],
+          "pelvis_pitch_deg": 1
+        },
+        "B": {
+          "tile": 11,
+          "frame": 722,
+          "time_s": 24.07,
+          "knee_deg_lr": [47, 32],
+          "pelvis_pitch_deg": 3
+        }
+      }
+    },
+    "insert": {
+      "when": "The lid is open and pedal pressure is maintained.",
+      "guidance": "Keep the pedal depressed. Angle the bottle through the opening, then let go inside the bin.",
+      "next": "reset",
+      "recovery": {
+        "when": "The lid starts closing or the bottle hits the lip.",
+        "to": "press",
+        "guidance": "Lift the bottle clear and restore pedal pressure."
+      },
+      "examples": {
+        "A": {
+          "tile": 13,
+          "frame": 885,
+          "time_s": 29.5,
+          "knee_deg_lr": [58, 41],
+          "pelvis_pitch_deg": 23
+        },
+        "B": {
+          "tile": 13,
+          "frame": 835,
+          "time_s": 27.83,
+          "knee_deg_lr": [55, 37],
+          "pelvis_pitch_deg": 23
+        }
+      }
+    },
+    "reset": {
+      "when": "The bottle is inside and the hand has cleared the rim.",
+      "guidance": "Lift the foot off the pedal so the lid returns to the closed position. Restore a balanced stance.",
+      "next": null,
+      "recovery": {
+        "when": "The bottle protrudes into the lid path.",
+        "to": "insert",
+        "guidance": "Reopen with the pedal and clear the obstruction before releasing the pedal."
+      },
+      "examples": {
+        "A": {
+          "tile": 16,
+          "frame": 980,
+          "time_s": 32.67,
+          "knee_deg_lr": [43, 19],
+          "pelvis_pitch_deg": 4
+        },
+        "B": {
+          "tile": 16,
+          "frame": 960,
+          "time_s": 32.0,
+          "knee_deg_lr": [10, 10],
+          "pelvis_pitch_deg": 3
+        }
+      }
+    }
+  }
+}

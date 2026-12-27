@@ -1,0 +1,141 @@
+{
+  "task": "R04",
+  "entry": "approach",
+  "sources": {
+    "A": "episode_000000",
+    "B": "episode_000001"
+  },
+  "recovery_origin": "inferred",
+  "nodes": {
+    "approach": {
+      "when": "The target drink stands on the shelf.",
+      "guidance": "Face the bottle with the right shoulder toward the shelf opening. Angle the palm into the gap beside its lower body.",
+      "next": "grip",
+      "recovery": {
+        "when": "The upper shelf leaves little room for the wrist.",
+        "to": "approach",
+        "guidance": "Bend the knees and approach along the shelf plane."
+      },
+      "examples": {
+        "A": {
+          "tile": 3,
+          "frame": 131,
+          "time_s": 4.37,
+          "knee_deg_lr": [10, 11],
+          "pelvis_pitch_deg": 16
+        },
+        "B": {
+          "tile": 3,
+          "frame": 116,
+          "time_s": 3.87,
+          "knee_deg_lr": [12, 14],
+          "pelvis_pitch_deg": 14
+        }
+      }
+    },
+    "grip": {
+      "when": "The right palm reaches the bottle barrel.",
+      "guidance": "Close the right hand around the barrel below the label and draw the bottle straight out past the front lip.",
+      "next": "carry",
+      "recovery": {
+        "when": "The bottle leans against the back panel.",
+        "to": "approach",
+        "guidance": "Reach along the accessible side and seat the fingers farther around the barrel."
+      },
+      "examples": {
+        "A": {
+          "tile": 7,
+          "frame": 345,
+          "time_s": 11.5,
+          "knee_deg_lr": [28, 30],
+          "pelvis_pitch_deg": 23
+        },
+        "B": {
+          "tile": 7,
+          "frame": 301,
+          "time_s": 10.03,
+          "knee_deg_lr": [43, 36],
+          "pelvis_pitch_deg": 17
+        }
+      }
+    },
+    "carry": {
+      "when": "The drink has cleared the shelf.",
+      "guidance": "Rise with the arm bent and turn toward the shopping basket beside the shelving. Keep the bottle above the rim.",
+      "next": "deposit",
+      "recovery": {
+        "when": "The bottle slides in the palm.",
+        "to": "grip",
+        "guidance": "Restore a wrap beneath the wider part of the bottle."
+      },
+      "examples": {
+        "A": {
+          "tile": 10,
+          "frame": 458,
+          "time_s": 15.27,
+          "knee_deg_lr": [20, 17],
+          "pelvis_pitch_deg": 2
+        },
+        "B": {
+          "tile": 10,
+          "frame": 406,
+          "time_s": 13.53,
+          "knee_deg_lr": [25, 31],
+          "pelvis_pitch_deg": 0
+        }
+      }
+    },
+    "deposit": {
+      "when": "The open basket is below the drink.",
+      "guidance": "Guide the bottom past the handle into the basket, then open the fingers once it is well inside.",
+      "next": "settle",
+      "recovery": {
+        "when": "The bottle hits the raised handle.",
+        "to": "carry",
+        "guidance": "Raise the base clear and approach on the unobstructed side."
+      },
+      "examples": {
+        "A": {
+          "tile": 12,
+          "frame": 588,
+          "time_s": 19.6,
+          "knee_deg_lr": [22, 11],
+          "pelvis_pitch_deg": 5
+        },
+        "B": {
+          "tile": 12,
+          "frame": 535,
+          "time_s": 17.83,
+          "knee_deg_lr": [26, 9],
+          "pelvis_pitch_deg": 14
+        }
+      }
+    },
+    "settle": {
+      "when": "The bottle is standing or settling inside the basket.",
+      "guidance": "Withdraw upward and keep the fingers clear while it settles.",
+      "next": null,
+      "recovery": {
+        "when": "The bottle follows the wrist.",
+        "to": "deposit",
+        "guidance": "Unload the bottle onto the basket floor and widen the grip."
+      },
+      "examples": {
+        "A": {
+          "tile": 14,
+          "frame": 655,
+          "time_s": 21.83,
+          "knee_deg_lr": [15, 12],
+          "pelvis_pitch_deg": 2
+        },
+        "B": {
+          "tile": 14,
+          "frame": 580,
+          "time_s": 19.33,
+          "knee_deg_lr": [19, 7],
+          "pelvis_pitch_deg": 11
+        }
+      }
+    }
+  }
+}

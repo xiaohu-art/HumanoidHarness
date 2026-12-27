@@ -1,0 +1,141 @@
+{
+  "task": "O02",
+  "entry": "approach",
+  "sources": {
+    "A": "episode_000000",
+    "B": "episode_000001"
+  },
+  "recovery_origin": "inferred",
+  "nodes": {
+    "approach": {
+      "when": "The tape roll lies flat with its open core visible.",
+      "guidance": "Bring the right hand above the hole. Angle the wrist down to reach the inner and outer walls of the same side.",
+      "next": "pinch",
+      "recovery": {
+        "when": "The fingers line up over solid tape.",
+        "to": "approach",
+        "guidance": "Recenter over the visible hole and spread the thumb away from the fingers."
+      },
+      "examples": {
+        "A": {
+          "tile": 4,
+          "frame": 140,
+          "time_s": 4.67,
+          "knee_deg_lr": [26, 18],
+          "pelvis_pitch_deg": 23
+        },
+        "B": {
+          "tile": 3,
+          "frame": 181,
+          "time_s": 6.03,
+          "knee_deg_lr": [43, 36],
+          "pelvis_pitch_deg": 20
+        }
+      }
+    },
+    "pinch": {
+      "when": "The open fingers span one side of the ring.",
+      "guidance": "Insert a finger into the core and oppose it against the outer wall. Close and lift the roll by that wall.",
+      "next": "carry",
+      "recovery": {
+        "when": "The hand passes through the center without lifting the tape.",
+        "to": "approach",
+        "guidance": "Bring the thumb around the outside before closing."
+      },
+      "examples": {
+        "A": {
+          "tile": 7,
+          "frame": 281,
+          "time_s": 9.37,
+          "knee_deg_lr": [32, 19],
+          "pelvis_pitch_deg": 26
+        },
+        "B": {
+          "tile": 7,
+          "frame": 463,
+          "time_s": 15.43,
+          "knee_deg_lr": [63, 54],
+          "pelvis_pitch_deg": 18
+        }
+      }
+    },
+    "carry": {
+      "when": "The roll is lifted and moves with the right hand.",
+      "guidance": "Keep the hooked grip while pivoting to the open green basket. Carry the low edge above the near rim.",
+      "next": "release",
+      "recovery": {
+        "when": "The tape remains on the desk or falls free.",
+        "to": "pinch",
+        "guidance": "Reacquire the wall through the open center at the new position."
+      },
+      "examples": {
+        "A": {
+          "tile": 10,
+          "frame": 491,
+          "time_s": 16.37,
+          "knee_deg_lr": [17, 17],
+          "pelvis_pitch_deg": 2
+        },
+        "B": {
+          "tile": 9,
+          "frame": 629,
+          "time_s": 20.97,
+          "knee_deg_lr": [14, 23],
+          "pelvis_pitch_deg": 5
+        }
+      }
+    },
+    "release": {
+      "when": "The entire roll is over the basket opening.",
+      "guidance": "Lower inside the basket and open the pinch, leaving the hand a clear path back through the core.",
+      "next": "clear",
+      "recovery": {
+        "when": "The roll rests on the rim.",
+        "to": "carry",
+        "guidance": "Lift above the edge and move farther toward the basket center."
+      },
+      "examples": {
+        "A": {
+          "tile": 13,
+          "frame": 695,
+          "time_s": 23.17,
+          "knee_deg_lr": [21, 44],
+          "pelvis_pitch_deg": 2
+        },
+        "B": {
+          "tile": 13,
+          "frame": 982,
+          "time_s": 32.73,
+          "knee_deg_lr": [29, 33],
+          "pelvis_pitch_deg": 11
+        }
+      }
+    },
+    "clear": {
+      "when": "The tape lies in the basket with the hand unloaded.",
+      "guidance": "Draw the fingers straight out of the core and leave the roll free to settle.",
+      "next": null,
+      "recovery": {
+        "when": "The roll rises with the withdrawing finger.",
+        "to": "release",
+        "guidance": "Lower again and straighten the hooked finger inside the basket."
+      },
+      "examples": {
+        "A": {
+          "tile": 16,
+          "frame": 842,
+          "time_s": 28.07,
+          "knee_deg_lr": [15, 13],
+          "pelvis_pitch_deg": 12
+        },
+        "B": {
+          "tile": 16,
+          "frame": 1088,
+          "time_s": 36.27,
+          "knee_deg_lr": [18, 23],
+          "pelvis_pitch_deg": 12
+        }
+      }
+    }
+  }
+}

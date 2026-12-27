@@ -1,0 +1,167 @@
+{
+  "task": "I06",
+  "entry": "square_up",
+  "sources": {
+    "A": "episode_000000",
+    "B": "episode_000001"
+  },
+  "recovery_origin": "inferred",
+  "nodes": {
+    "square_up": {
+      "when": "The intended box is still on its source support.",
+      "guidance": "Face the medium carton at the right of the conveyor. Align the palms with the long side panels above the rollers.",
+      "next": "brace",
+      "recovery": {
+        "when": "Only one panel is accessible.",
+        "to": "square_up",
+        "guidance": "Center the stance between the two side faces and clear the wrists."
+      },
+      "examples": {
+        "A": {
+          "tile": 2,
+          "frame": 115,
+          "time_s": 3.83,
+          "knee_deg_lr": [17, 25],
+          "pelvis_pitch_deg": -5
+        },
+        "B": {
+          "tile": 3,
+          "frame": 64,
+          "time_s": 2.13,
+          "knee_deg_lr": [23, 27],
+          "pelvis_pitch_deg": -6
+        }
+      }
+    },
+    "brace": {
+      "when": "Both side panels are within reach.",
+      "guidance": "Spread the forearms around the carton and press inward on opposite panels at similar heights. Keep fingers away from handles.",
+      "next": "extract",
+      "recovery": {
+        "when": "A hand lands on the top or front edge.",
+        "to": "square_up",
+        "guidance": "Widen the arms and approach the sides from just outside the corners."
+      },
+      "examples": {
+        "A": {
+          "tile": 4,
+          "frame": 241,
+          "time_s": 8.03,
+          "knee_deg_lr": [19, 24],
+          "pelvis_pitch_deg": -7
+        },
+        "B": {
+          "tile": 5,
+          "frame": 289,
+          "time_s": 9.63,
+          "knee_deg_lr": [19, 15],
+          "pelvis_pitch_deg": -5
+        }
+      }
+    },
+    "extract": {
+      "when": "Both forearms support the same carton.",
+      "guidance": "Lift the carton vertically above the rollers and draw it in without hitting the control panel. Keep pressure balanced as the weight shifts.",
+      "next": "carry",
+      "recovery": {
+        "when": "The box twists or slides down.",
+        "to": "brace",
+        "guidance": "Return the base to support and equalize the inward forces."
+      },
+      "examples": {
+        "A": {
+          "tile": 5,
+          "frame": 361,
+          "time_s": 12.03,
+          "knee_deg_lr": [25, 31],
+          "pelvis_pitch_deg": -4
+        },
+        "B": {
+          "tile": 6,
+          "frame": 386,
+          "time_s": 12.87,
+          "knee_deg_lr": [24, 20],
+          "pelvis_pitch_deg": -6
+        }
+      }
+    },
+    "carry": {
+      "when": "The carton is supported by both arms clear of the source.",
+      "guidance": "Turn toward the right rack and identify the reserved second-tier opening before closing the distance. Maintain arm spacing through each step.",
+      "next": "seat",
+      "recovery": {
+        "when": "The box drops or one side comes free.",
+        "to": "brace",
+        "guidance": "Relocate the box. If low, crouch alongside its base before reestablishing both contacts."
+      },
+      "examples": {
+        "A": {
+          "tile": 8,
+          "frame": 722,
+          "time_s": 24.07,
+          "knee_deg_lr": [23, 15],
+          "pelvis_pitch_deg": -3
+        },
+        "B": {
+          "tile": 8,
+          "frame": 578,
+          "time_s": 19.27,
+          "knee_deg_lr": [19, 18],
+          "pelvis_pitch_deg": -5
+        }
+      }
+    },
+    "seat": {
+      "when": "The destination and the load are aligned for placement.",
+      "guidance": "Match the shelf height using the knees. Level the base above the lip, advance into the empty second-tier slot and lower inside.",
+      "next": "release",
+      "recovery": {
+        "when": "The leading edge hits an obstacle or overhangs the intended support.",
+        "to": "carry",
+        "guidance": "Keep the brace, back clear of the edge and adjust height and yaw."
+      },
+      "examples": {
+        "A": {
+          "tile": 12,
+          "frame": 1126,
+          "time_s": 37.53,
+          "knee_deg_lr": [43, 45],
+          "pelvis_pitch_deg": -4
+        },
+        "B": {
+          "tile": 12,
+          "frame": 964,
+          "time_s": 32.13,
+          "knee_deg_lr": [31, 34],
+          "pelvis_pitch_deg": -4
+        }
+      }
+    },
+    "release": {
+      "when": "The destination bears the weight.",
+      "guidance": "Reduce inward pressure and separate the palms together. Withdraw straight back out of the bay once the shelf supports the entire base.",
+      "next": null,
+      "recovery": {
+        "when": "The carton still tracks a hand or tilts off support.",
+        "to": "seat",
+        "guidance": "Support the low side and settle the base before clearing both hands."
+      },
+      "examples": {
+        "A": {
+          "tile": 16,
+          "frame": 1444,
+          "time_s": 48.13,
+          "knee_deg_lr": [12, 10],
+          "pelvis_pitch_deg": -2
+        },
+        "B": {
+          "tile": 16,
+          "frame": 1157,
+          "time_s": 38.57,
+          "knee_deg_lr": [21, 18],
+          "pelvis_pitch_deg": -5
+        }
+      }
+    }
+  }
+}

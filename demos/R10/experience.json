@@ -1,0 +1,219 @@
+{
+  "task": "R10",
+  "entry": "grip_cart",
+  "sources": {
+    "A": "episode_000000",
+    "B": "episode_000001"
+  },
+  "recovery_origin": "inferred",
+  "nodes": {
+    "grip_cart": {
+      "when": "Two boxes are in the shopping cart and the checkout counter is ahead.",
+      "guidance": "Take the push bar with both hands spread apart and center the torso behind the loaded cart.",
+      "next": "push",
+      "recovery": {
+        "when": "The cart starts to yaw.",
+        "to": "grip_cart",
+        "guidance": "Level both wrists and match the grip distances to the center."
+      },
+      "examples": {
+        "A": {
+          "tile": 3,
+          "frame": 335,
+          "time_s": 11.17,
+          "knee_deg_lr": [23, 29],
+          "pelvis_pitch_deg": 18
+        },
+        "B": {
+          "tile": 3,
+          "frame": 516,
+          "time_s": 17.2,
+          "knee_deg_lr": [56, 37],
+          "pelvis_pitch_deg": 4
+        }
+      }
+    },
+    "push": {
+      "when": "Both hands control the cart short of checkout.",
+      "guidance": "Walk the cart toward the checkout, adjusting pressure on the two ends of the bar to steer and preserve access to the goods.",
+      "next": "park",
+      "recovery": {
+        "when": "A wheel or side rail meets the desk.",
+        "to": "grip_cart",
+        "guidance": "Arrest the motion and straighten the cart before advancing."
+      },
+      "examples": {
+        "A": {
+          "tile": 5,
+          "frame": 639,
+          "time_s": 21.3,
+          "knee_deg_lr": [8, 15],
+          "pelvis_pitch_deg": -5
+        },
+        "B": {
+          "tile": 6,
+          "frame": 685,
+          "time_s": 22.83,
+          "knee_deg_lr": [59, 47],
+          "pelvis_pitch_deg": 7
+        }
+      }
+    },
+    "park": {
+      "when": "The cart is alongside the checkout surface.",
+      "guidance": "Slow and stop the wheels. Uncurl both hands, then move to a side giving access to the wire basket and the counter.",
+      "next": "pick_first",
+      "recovery": {
+        "when": "The cart drifts or the counter is out of reach.",
+        "to": "push",
+        "guidance": "Regrip the bar and correct the parking position."
+      },
+      "examples": {
+        "A": {
+          "tile": 6,
+          "frame": 661,
+          "time_s": 22.03,
+          "knee_deg_lr": [10, 12],
+          "pelvis_pitch_deg": -8
+        },
+        "B": {
+          "tile": 8,
+          "frame": 982,
+          "time_s": 32.73,
+          "knee_deg_lr": [12, 26],
+          "pelvis_pitch_deg": -8
+        }
+      }
+    },
+    "pick_first": {
+      "when": "The cart is parked with both packages still inside.",
+      "guidance": "Reach the right hand down inside the wire walls. Take one box by a vertical edge and lift it above the top rail.",
+      "next": "place_first",
+      "recovery": {
+        "when": "The package catches the wire rim.",
+        "to": "pick_first",
+        "guidance": "Lift higher before translating toward the counter."
+      },
+      "examples": {
+        "A": {
+          "tile": 9,
+          "frame": 1366,
+          "time_s": 45.53,
+          "knee_deg_lr": [33, 23],
+          "pelvis_pitch_deg": 14
+        },
+        "B": {
+          "tile": 10,
+          "frame": 1306,
+          "time_s": 43.53,
+          "knee_deg_lr": [45, 23],
+          "pelvis_pitch_deg": -3
+        }
+      }
+    },
+    "place_first": {
+      "when": "One package is clear of the cart.",
+      "guidance": "Pivot to the checkout worktop, lower the first box onto an open patch and release with room for the second.",
+      "next": "pick_second",
+      "recovery": {
+        "when": "The first package falls back into the cart.",
+        "to": "pick_first",
+        "guidance": "Recover the dropped package before proceeding to the other."
+      },
+      "examples": {
+        "A": {
+          "tile": 10,
+          "frame": 1545,
+          "time_s": 51.5,
+          "knee_deg_lr": [18, 28],
+          "pelvis_pitch_deg": 5
+        },
+        "B": {
+          "tile": 12,
+          "frame": 1663,
+          "time_s": 55.43,
+          "knee_deg_lr": [31, 16],
+          "pelvis_pitch_deg": 1
+        }
+      }
+    },
+    "pick_second": {
+      "when": "One box is on the counter and one remains in the cart.",
+      "guidance": "Turn back, lower to the remaining box and close the right hand around it, then lift clear of the wire sides.",
+      "next": "place_second",
+      "recovery": {
+        "when": "The last box is still below the grip.",
+        "to": "pick_second",
+        "guidance": "Lower through the knees for a deeper side grasp."
+      },
+      "examples": {
+        "A": {
+          "tile": 12,
+          "frame": 1888,
+          "time_s": 62.93,
+          "knee_deg_lr": [48, 45],
+          "pelvis_pitch_deg": 30
+        },
+        "B": {
+          "tile": 13,
+          "frame": 2253,
+          "time_s": 75.1,
+          "knee_deg_lr": [36, 30],
+          "pelvis_pitch_deg": 20
+        }
+      }
+    },
+    "place_second": {
+      "when": "The last box is supported above the rail.",
+      "guidance": "Carry the second box over the white worktop beside the first. Lower and release without pushing the first box.",
+      "next": "settle",
+      "recovery": {
+        "when": "The second package slips back among the rails.",
+        "to": "pick_second",
+        "guidance": "Reacquire the remaining package where it landed."
+      },
+      "examples": {
+        "A": {
+          "tile": 14,
+          "frame": 2080,
+          "time_s": 69.33,
+          "knee_deg_lr": [36, 23],
+          "pelvis_pitch_deg": 4
+        },
+        "B": {
+          "tile": 14,
+          "frame": 2427,
+          "time_s": 80.9,
+          "knee_deg_lr": [30, 17],
+          "pelvis_pitch_deg": -3
+        }
+      }
+    },
+    "settle": {
+      "when": "Both packages rest on the checkout counter.",
+      "guidance": "Withdraw the hand and leave the cart parked while both packages settle independently.",
+      "next": null,
+      "recovery": {
+        "when": "One box is still held or lies across an edge.",
+        "to": "place_second",
+        "guidance": "Support the exposed box and place it fully onto free countertop space."
+      },
+      "examples": {
+        "A": {
+          "tile": 16,
+          "frame": 2403,
+          "time_s": 80.1,
+          "knee_deg_lr": [11, 12],
+          "pelvis_pitch_deg": 0
+        },
+        "B": {
+          "tile": 16,
+          "frame": 2612,
+          "time_s": 87.07,
+          "knee_deg_lr": [11, 9],
+          "pelvis_pitch_deg": -2
+        }
+      }
+    }
+  }
+}

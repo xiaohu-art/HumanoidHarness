@@ -1,0 +1,115 @@
+{
+  "task": "O03",
+  "entry": "align",
+  "sources": {
+    "A": "episode_000000",
+    "B": "episode_000001"
+  },
+  "recovery_origin": "inferred",
+  "nodes": {
+    "align": {
+      "when": "The thin marker lies beside the keyboard.",
+      "guidance": "Locate the barrel against the desktop. Approach from above with the right hand across its long axis, clear of the cup.",
+      "next": "pinch",
+      "recovery": {
+        "when": "The wrist or fingers would knock the cup.",
+        "to": "align",
+        "guidance": "Choose a clear span toward the middle of the barrel."
+      },
+      "examples": {
+        "A": {
+          "tile": 6,
+          "frame": 110,
+          "time_s": 3.67,
+          "knee_deg_lr": [29, 28],
+          "pelvis_pitch_deg": 19
+        },
+        "B": {
+          "tile": 7,
+          "frame": 95,
+          "time_s": 3.17,
+          "knee_deg_lr": [20, 16],
+          "pelvis_pitch_deg": 15
+        }
+      }
+    },
+    "pinch": {
+      "when": "The fingers straddle the barrel close to desk height.",
+      "guidance": "Lower opposing fingertips to either side and close across the marker with a small wrist tilt.",
+      "next": "lift",
+      "recovery": {
+        "when": "The marker rolls out along the desktop.",
+        "to": "align",
+        "guidance": "Reacquire the shifted center and descend with the thumb on the other side."
+      },
+      "examples": {
+        "A": {
+          "tile": 11,
+          "frame": 238,
+          "time_s": 7.93,
+          "knee_deg_lr": [28, 23],
+          "pelvis_pitch_deg": 21
+        },
+        "B": {
+          "tile": 12,
+          "frame": 215,
+          "time_s": 7.17,
+          "knee_deg_lr": [22, 20],
+          "pelvis_pitch_deg": 22
+        }
+      }
+    },
+    "lift": {
+      "when": "The marker is between the fingertips.",
+      "guidance": "Keep the pinch closed as the whole barrel lifts above the desk. Bring the forearm upward without brushing the keyboard.",
+      "next": "hold",
+      "recovery": {
+        "when": "One end stays on the table.",
+        "to": "pinch",
+        "guidance": "Move the pinch toward the balance point and lift again."
+      },
+      "examples": {
+        "A": {
+          "tile": 14,
+          "frame": 301,
+          "time_s": 10.03,
+          "knee_deg_lr": [26, 26],
+          "pelvis_pitch_deg": 21
+        },
+        "B": {
+          "tile": 14,
+          "frame": 255,
+          "time_s": 8.5,
+          "knee_deg_lr": [21, 22],
+          "pelvis_pitch_deg": 23
+        }
+      }
+    },
+    "hold": {
+      "when": "Both ends of the marker are clear.",
+      "guidance": "Maintain a balanced stance and a steady closed grip with visible clearance above the desk.",
+      "next": null,
+      "recovery": {
+        "when": "The marker slides down toward the desk.",
+        "to": "lift",
+        "guidance": "Level the wrist and restore upward clearance while keeping the pinch."
+      },
+      "examples": {
+        "A": {
+          "tile": 16,
+          "frame": 331,
+          "time_s": 11.03,
+          "knee_deg_lr": [23, 20],
+          "pelvis_pitch_deg": 14
+        },
+        "B": {
+          "tile": 16,
+          "frame": 285,
+          "time_s": 9.5,
+          "knee_deg_lr": [19, 16],
+          "pelvis_pitch_deg": 13
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "task": "H03",
+  "entry": "approach",
+  "sources": {
+    "A": "episode_000000",
+    "B": "episode_000001"
+  },
+  "recovery_origin": "inferred",
+  "nodes": {
+    "approach": {
+      "when": "The pan rests on the burner with the handle extending sideways.",
+      "guidance": "Offset the right shoulder toward the free handle. Bring the open palm over its straight span, clear of the pan wall.",
+      "next": "wrap",
+      "recovery": {
+        "when": "The stove edge obstructs the fingers.",
+        "to": "approach",
+        "guidance": "Raise the approach and align across the handle farther from the pan."
+      },
+      "examples": {
+        "A": {
+          "tile": 3,
+          "frame": 139,
+          "time_s": 4.63,
+          "knee_deg_lr": [12, 12],
+          "pelvis_pitch_deg": 9
+        },
+        "B": {
+          "tile": 3,
+          "frame": 129,
+          "time_s": 4.3,
+          "knee_deg_lr": [14, 12],
+          "pelvis_pitch_deg": 7
+        }
+      }
+    },
+    "wrap": {
+      "when": "The right hand can reach around the handle.",
+      "guidance": "Cross the handle with the fingers, close the thumb in opposition and keep the wrist aligned with the handle as the pan lifts.",
+      "next": "turn",
+      "recovery": {
+        "when": "The handle rolls free or only the tip moves.",
+        "to": "approach",
+        "guidance": "Set the pan down and wrap farther along the handle."
+      },
+      "examples": {
+        "A": {
+          "tile": 5,
+          "frame": 262,
+          "time_s": 8.73,
+          "knee_deg_lr": [19, 22],
+          "pelvis_pitch_deg": 14
+        },
+        "B": {
+          "tile": 6,
+          "frame": 286,
+          "time_s": 9.53,
+          "knee_deg_lr": [16, 17],
+          "pelvis_pitch_deg": 7
+        }
+      }
+    },
+    "turn": {
+      "when": "The pan is lifted by its handle.",
+      "guidance": "Maintain the right grip through the turn toward the dining table behind the stove. Carry the pan clear of the burner and counter.",
+      "next": "place",
+      "recovery": {
+        "when": "The pan still drags on the hob.",
+        "to": "wrap",
+        "guidance": "Restore a load-bearing handle grip before turning."
+      },
+      "examples": {
+        "A": {
+          "tile": 8,
+          "frame": 416,
+          "time_s": 13.87,
+          "knee_deg_lr": [16, 14],
+          "pelvis_pitch_deg": 1
+        },
+        "B": {
+          "tile": 8,
+          "frame": 388,
+          "time_s": 12.93,
+          "knee_deg_lr": [20, 31],
+          "pelvis_pitch_deg": -1
+        }
+      }
+    },
+    "place": {
+      "when": "The dining tabletop is below the pan.",
+      "guidance": "Guide the pan base over a clear patch away from the bowl. Level the base and lower it onto the table before opening the hand.",
+      "next": "release",
+      "recovery": {
+        "when": "The pan clips another dish or hangs over an edge.",
+        "to": "turn",
+        "guidance": "Keep the handle and translate to a free patch of tabletop."
+      },
+      "examples": {
+        "A": {
+          "tile": 11,
+          "frame": 624,
+          "time_s": 20.8,
+          "knee_deg_lr": [25, 23],
+          "pelvis_pitch_deg": 9
+        },
+        "B": {
+          "tile": 12,
+          "frame": 647,
+          "time_s": 21.57,
+          "knee_deg_lr": [27, 27],
+          "pelvis_pitch_deg": 0
+        }
+      }
+    },
+    "release": {
+      "when": "The table supports the pan and the handle can be released.",
+      "guidance": "Uncurl fully and withdraw without twisting the handle. Preserve a full second of stable independent support.",
+      "next": null,
+      "recovery": {
+        "when": "The pan still moves with the hand.",
+        "to": "place",
+        "guidance": "Unload the handle and separate the fingers before backing away."
+      },
+      "examples": {
+        "A": {
+          "tile": 15,
+          "frame": 803,
+          "time_s": 26.77,
+          "knee_deg_lr": [10, 12],
+          "pelvis_pitch_deg": -1
+        },
+        "B": {
+          "tile": 16,
+          "frame": 776,
+          "time_s": 25.87,
+          "knee_deg_lr": [15, 13],
+          "pelvis_pitch_deg": -4
+        }
+      }
+    }
+  }
+}

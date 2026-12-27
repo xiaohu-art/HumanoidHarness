@@ -1,0 +1,115 @@
+{
+  "task": "R02",
+  "entry": "align",
+  "sources": {
+    "A": "episode_000000",
+    "B": "episode_000001"
+  },
+  "recovery_origin": "inferred",
+  "nodes": {
+    "align": {
+      "when": "The basket rests on the counter with the handle raised.",
+      "guidance": "Bring the right arm above the long horizontal bar. Keep the forearm clear of the two pivoting uprights.",
+      "next": "hook",
+      "recovery": {
+        "when": "The hand is over a hinge or basket wall.",
+        "to": "align",
+        "guidance": "Trace the top bar toward its midpoint."
+      },
+      "examples": {
+        "A": {
+          "tile": 4,
+          "frame": 94,
+          "time_s": 3.13,
+          "knee_deg_lr": [18, 47],
+          "pelvis_pitch_deg": 3
+        },
+        "B": {
+          "tile": 5,
+          "frame": 134,
+          "time_s": 4.47,
+          "knee_deg_lr": [14, 12],
+          "pelvis_pitch_deg": -1
+        }
+      }
+    },
+    "hook": {
+      "when": "The open right hand can straddle the top bar.",
+      "guidance": "Turn the wrist across the handle, lower the fingers around the underside and oppose the thumb.",
+      "next": "lift",
+      "recovery": {
+        "when": "The fingers push the handle away.",
+        "to": "align",
+        "guidance": "Reorient across the moved bar before closing."
+      },
+      "examples": {
+        "A": {
+          "tile": 10,
+          "frame": 355,
+          "time_s": 11.83,
+          "knee_deg_lr": [10, 9],
+          "pelvis_pitch_deg": -2
+        },
+        "B": {
+          "tile": 10,
+          "frame": 312,
+          "time_s": 10.4,
+          "knee_deg_lr": [11, 9],
+          "pelvis_pitch_deg": -3
+        }
+      }
+    },
+    "lift": {
+      "when": "The bar is enclosed in the hand.",
+      "guidance": "Raise the elbow vertically until the handle takes the weight, then continue until the entire base clears the counter.",
+      "next": "hold",
+      "recovery": {
+        "when": "The handle pivots but the base stays supported.",
+        "to": "hook",
+        "guidance": "Reseat the hook under the middle of the taut bar."
+      },
+      "examples": {
+        "A": {
+          "tile": 12,
+          "frame": 408,
+          "time_s": 13.6,
+          "knee_deg_lr": [11, 8],
+          "pelvis_pitch_deg": -3
+        },
+        "B": {
+          "tile": 12,
+          "frame": 364,
+          "time_s": 12.13,
+          "knee_deg_lr": [11, 8],
+          "pelvis_pitch_deg": -3
+        }
+      }
+    },
+    "hold": {
+      "when": "The basket is suspended by its handle.",
+      "guidance": "Hold the load steady with a balanced stance. Use the wrist view if the basket swings out of the forward view.",
+      "next": null,
+      "recovery": {
+        "when": "The base touches the counter again.",
+        "to": "lift",
+        "guidance": "Reestablish vertical clearance and damp the swing."
+      },
+      "examples": {
+        "A": {
+          "tile": 15,
+          "frame": 503,
+          "time_s": 16.77,
+          "knee_deg_lr": [15, 12],
+          "pelvis_pitch_deg": 0
+        },
+        "B": {
+          "tile": 13,
+          "frame": 390,
+          "time_s": 13.0,
+          "knee_deg_lr": [12, 11],
+          "pelvis_pitch_deg": -2
+        }
+      }
+    }
+  }
+}

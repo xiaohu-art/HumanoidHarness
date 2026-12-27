@@ -1,0 +1,141 @@
+{
+  "task": "O01",
+  "entry": "approach",
+  "sources": {
+    "A": "episode_000000",
+    "B": "episode_000001"
+  },
+  "recovery_origin": "inferred",
+  "nodes": {
+    "approach": {
+      "when": "The green eraser rests on the desk near the board.",
+      "guidance": "Approach the exposed end of the rectangular eraser from the right. Bend the knees to bring the palm level with the desktop.",
+      "next": "pick",
+      "recovery": {
+        "when": "The desk edge is blocking the fingers.",
+        "to": "approach",
+        "guidance": "Bring the shoulder over the eraser and lower the hand from above."
+      },
+      "examples": {
+        "A": {
+          "tile": 4,
+          "frame": 153,
+          "time_s": 5.1,
+          "knee_deg_lr": [18, 25],
+          "pelvis_pitch_deg": 13
+        },
+        "B": {
+          "tile": 5,
+          "frame": 228,
+          "time_s": 7.6,
+          "knee_deg_lr": [52, 59],
+          "pelvis_pitch_deg": 13
+        }
+      }
+    },
+    "pick": {
+      "when": "The right fingers can straddle the eraser.",
+      "guidance": "Pinch its opposing short edges, leaving the broad magnetic face clear. Lift it away from the desk.",
+      "next": "orient",
+      "recovery": {
+        "when": "The eraser slides along the desk.",
+        "to": "approach",
+        "guidance": "Center the opposing fingers across the narrow width before closing."
+      },
+      "examples": {
+        "A": {
+          "tile": 8,
+          "frame": 346,
+          "time_s": 11.53,
+          "knee_deg_lr": [25, 17],
+          "pelvis_pitch_deg": 24
+        },
+        "B": {
+          "tile": 8,
+          "frame": 395,
+          "time_s": 13.17,
+          "knee_deg_lr": [67, 68],
+          "pelvis_pitch_deg": 23
+        }
+      }
+    },
+    "orient": {
+      "when": "The eraser has cleared the desk and the board is in view.",
+      "guidance": "Turn the broad face parallel to the board and raise the elbow to bring the eraser to a clear area.",
+      "next": "attach",
+      "recovery": {
+        "when": "The eraser slips or twists in the fingers.",
+        "to": "pick",
+        "guidance": "Regain the edge grip while leaving the board-facing surface clear."
+      },
+      "examples": {
+        "A": {
+          "tile": 12,
+          "frame": 512,
+          "time_s": 17.07,
+          "knee_deg_lr": [11, 28],
+          "pelvis_pitch_deg": 0
+        },
+        "B": {
+          "tile": 12,
+          "frame": 569,
+          "time_s": 18.97,
+          "knee_deg_lr": [22, 39],
+          "pelvis_pitch_deg": 2
+        }
+      }
+    },
+    "attach": {
+      "when": "The magnetic face is aligned with the whiteboard.",
+      "guidance": "Bring the flat face into gentle flush contact. Ease the fingers open without dragging along the board.",
+      "next": "clear",
+      "recovery": {
+        "when": "Only a corner meets the board.",
+        "to": "orient",
+        "guidance": "Back off slightly, level the wrist and press the entire face flat."
+      },
+      "examples": {
+        "A": {
+          "tile": 13,
+          "frame": 541,
+          "time_s": 18.03,
+          "knee_deg_lr": [33, 22],
+          "pelvis_pitch_deg": -4
+        },
+        "B": {
+          "tile": 14,
+          "frame": 636,
+          "time_s": 21.2,
+          "knee_deg_lr": [20, 26],
+          "pelvis_pitch_deg": -1
+        }
+      }
+    },
+    "clear": {
+      "when": "The eraser is stationary on the board as the grip opens.",
+      "guidance": "Withdraw perpendicular to the board. Leave it attached without hand support for at least one second.",
+      "next": null,
+      "recovery": {
+        "when": "The eraser slides or comes away with the fingers.",
+        "to": "attach",
+        "guidance": "Reestablish flat contact and unload the fingers gradually."
+      },
+      "examples": {
+        "A": {
+          "tile": 16,
+          "frame": 615,
+          "time_s": 20.5,
+          "knee_deg_lr": [18, 14],
+          "pelvis_pitch_deg": -1
+        },
+        "B": {
+          "tile": 16,
+          "frame": 683,
+          "time_s": 22.77,
+          "knee_deg_lr": [16, 22],
+          "pelvis_pitch_deg": 2
+        }
+      }
+    }
+  }
+}

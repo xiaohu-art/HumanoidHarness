@@ -1,0 +1,167 @@
+{
+  "task": "H02",
+  "entry": "line_up",
+  "sources": {
+    "A": "episode_000000",
+    "B": "episode_000001"
+  },
+  "recovery_origin": "inferred",
+  "nodes": {
+    "line_up": {
+      "when": "The bowl is still on the dining table and the hand is away.",
+      "guidance": "Bring the bowl within right forearm reach. Keep the rim visible and leave room for the hand to descend from above.",
+      "next": "pinch_rim",
+      "recovery": {
+        "when": "The wrist would have to cross the whole bowl.",
+        "to": "line_up",
+        "guidance": "Choose a clear section of the rim on the hand side and adjust stance only if needed."
+      },
+      "examples": {
+        "A": {
+          "tile": 3,
+          "frame": 120,
+          "time_s": 4.0,
+          "knee_deg_lr": [14, 14],
+          "pelvis_pitch_deg": 5
+        },
+        "B": {
+          "tile": 4,
+          "frame": 213,
+          "time_s": 7.1,
+          "knee_deg_lr": [14, 17],
+          "pelvis_pitch_deg": -1
+        }
+      }
+    },
+    "pinch_rim": {
+      "when": "The rim is accessible from above.",
+      "guidance": "Angle the right wrist down. Place opposing digits inside and outside the thin wall at the same rim segment and close around it.",
+      "next": "lift",
+      "recovery": {
+        "when": "The fingers land on the same side or push the bowl.",
+        "to": "line_up",
+        "guidance": "Reopen and raise just clear of the lip before straddling it again."
+      },
+      "examples": {
+        "A": {
+          "tile": 8,
+          "frame": 406,
+          "time_s": 13.53,
+          "knee_deg_lr": [24, 18],
+          "pelvis_pitch_deg": 12
+        },
+        "B": {
+          "tile": 8,
+          "frame": 455,
+          "time_s": 15.17,
+          "knee_deg_lr": [22, 13],
+          "pelvis_pitch_deg": 11
+        }
+      }
+    },
+    "lift": {
+      "when": "The fingers straddle the lip and start to lift it.",
+      "guidance": "Lift the wrist while maintaining the pinch. Allow the empty bowl to tilt and hang from its rim as it leaves the table.",
+      "next": "carry",
+      "recovery": {
+        "when": "The rim slides out while the hand rises.",
+        "to": "pinch_rim",
+        "guidance": "Lower back to the supported bowl and seat a deeper pinch."
+      },
+      "examples": {
+        "A": {
+          "tile": 10,
+          "frame": 480,
+          "time_s": 16.0,
+          "knee_deg_lr": [19, 13],
+          "pelvis_pitch_deg": 0
+        },
+        "B": {
+          "tile": 9,
+          "frame": 477,
+          "time_s": 15.9,
+          "knee_deg_lr": [21, 14],
+          "pelvis_pitch_deg": 10
+        }
+      }
+    },
+    "carry": {
+      "when": "The suspended bowl follows the hand.",
+      "guidance": "Keep the bent elbow close for the turn toward the kitchen. Keep the low edge clear of the worktop as the basin comes into view.",
+      "next": "deposit",
+      "recovery": {
+        "when": "The bowl stops following the wrist.",
+        "to": "pinch_rim",
+        "guidance": "Locate the bowl again before closing around its rim."
+      },
+      "examples": {
+        "A": {
+          "tile": 12,
+          "frame": 600,
+          "time_s": 20.0,
+          "knee_deg_lr": [11, 12],
+          "pelvis_pitch_deg": 1
+        },
+        "B": {
+          "tile": 12,
+          "frame": 733,
+          "time_s": 24.43,
+          "knee_deg_lr": [23, 57],
+          "pelvis_pitch_deg": -2
+        }
+      }
+    },
+    "deposit": {
+      "when": "The bowl has cleared the sink edge and is above the basin.",
+      "guidance": "Lower into the open basin, then separate the fingers and withdraw above the lip.",
+      "next": "clear",
+      "recovery": {
+        "when": "The bottom is still over the counter edge.",
+        "to": "carry",
+        "guidance": "Keep the grasp and bring the entire bowl inside the basin outline."
+      },
+      "examples": {
+        "A": {
+          "tile": 14,
+          "frame": 672,
+          "time_s": 22.4,
+          "knee_deg_lr": [15, 17],
+          "pelvis_pitch_deg": 3
+        },
+        "B": {
+          "tile": 14,
+          "frame": 796,
+          "time_s": 26.53,
+          "knee_deg_lr": [16, 14],
+          "pelvis_pitch_deg": 7
+        }
+      }
+    },
+    "clear": {
+      "when": "The bowl is in the basin and the fingers are open.",
+      "guidance": "Keep the hand clear while the bowl comes to rest inside the sink.",
+      "next": null,
+      "recovery": {
+        "when": "The bowl follows the retreating hand.",
+        "to": "deposit",
+        "guidance": "Lower the wrist and open the pinch fully before retracting."
+      },
+      "examples": {
+        "A": {
+          "tile": 16,
+          "frame": 720,
+          "time_s": 24.0,
+          "knee_deg_lr": [17, 13],
+          "pelvis_pitch_deg": 4
+        },
+        "B": {
+          "tile": 16,
+          "frame": 851,
+          "time_s": 28.37,
+          "knee_deg_lr": [17, 10],
+          "pelvis_pitch_deg": 7
+        }
+      }
+    }
+  }
+}

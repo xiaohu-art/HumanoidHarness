@@ -1,0 +1,141 @@
+{
+  "task": "H05",
+  "entry": "approach",
+  "sources": {
+    "A": "episode_000000",
+    "B": "episode_000001"
+  },
+  "recovery_origin": "inferred",
+  "nodes": {
+    "approach": {
+      "when": "The green dispenser lies along the sink ledge.",
+      "guidance": "Approach the side of the bottle with the right hand. Align the palm with the body and leave clearance from the basin cutout.",
+      "next": "grasp",
+      "recovery": {
+        "when": "The bottle is close to the sink edge.",
+        "to": "approach",
+        "guidance": "Approach from above and keep the long axis over the counter."
+      },
+      "examples": {
+        "A": {
+          "tile": 5,
+          "frame": 274,
+          "time_s": 9.13,
+          "knee_deg_lr": [14, 16],
+          "pelvis_pitch_deg": 12
+        },
+        "B": {
+          "tile": 4,
+          "frame": 196,
+          "time_s": 6.53,
+          "knee_deg_lr": [16, 15],
+          "pelvis_pitch_deg": 17
+        }
+      }
+    },
+    "grasp": {
+      "when": "The body of the fallen dispenser is accessible.",
+      "guidance": "Wrap the right fingers around the green body below the pump, supporting the barrel before rolling it.",
+      "next": "upright",
+      "recovery": {
+        "when": "The bottle rolls away from the fingers.",
+        "to": "approach",
+        "guidance": "Open above the new position and oppose the thumb before squeezing."
+      },
+      "examples": {
+        "A": {
+          "tile": 9,
+          "frame": 514,
+          "time_s": 17.13,
+          "knee_deg_lr": [35, 28],
+          "pelvis_pitch_deg": 21
+        },
+        "B": {
+          "tile": 7,
+          "frame": 370,
+          "time_s": 12.33,
+          "knee_deg_lr": [32, 43],
+          "pelvis_pitch_deg": 19
+        }
+      }
+    },
+    "upright": {
+      "when": "The barrel moves with the right palm.",
+      "guidance": "Lift enough to clear the ledge and rotate the wrist until the pump is up and the base is over solid counter space.",
+      "next": "set_base",
+      "recovery": {
+        "when": "The barrel slips or the pump catches.",
+        "to": "grasp",
+        "guidance": "Support the body again and create clearance before rotating."
+      },
+      "examples": {
+        "A": {
+          "tile": 11,
+          "frame": 627,
+          "time_s": 20.9,
+          "knee_deg_lr": [31, 47],
+          "pelvis_pitch_deg": 5
+        },
+        "B": {
+          "tile": 11,
+          "frame": 524,
+          "time_s": 17.47,
+          "knee_deg_lr": [20, 48],
+          "pelvis_pitch_deg": -1
+        }
+      }
+    },
+    "set_base": {
+      "when": "The bottle is upright in the hand.",
+      "guidance": "Lower the flat base onto the ledge beside the basin. Ease off the sideways force before opening the fingers.",
+      "next": "release",
+      "recovery": {
+        "when": "The base contacts on one edge.",
+        "to": "upright",
+        "guidance": "Keep light support and straighten the bottle over its base."
+      },
+      "examples": {
+        "A": {
+          "tile": 13,
+          "frame": 738,
+          "time_s": 24.6,
+          "knee_deg_lr": [30, 25],
+          "pelvis_pitch_deg": 15
+        },
+        "B": {
+          "tile": 13,
+          "frame": 655,
+          "time_s": 21.83,
+          "knee_deg_lr": [25, 21],
+          "pelvis_pitch_deg": 14
+        }
+      }
+    },
+    "release": {
+      "when": "The base bears the weight and the bottle stands vertically.",
+      "guidance": "Withdraw the fingers laterally without brushing the pump. Keep clear as the bottle stabilizes.",
+      "next": null,
+      "recovery": {
+        "when": "The bottle leans toward the basin.",
+        "to": "set_base",
+        "guidance": "Steady the body and shift its base onto the flat counter."
+      },
+      "examples": {
+        "A": {
+          "tile": 16,
+          "frame": 822,
+          "time_s": 27.4,
+          "knee_deg_lr": [33, 27],
+          "pelvis_pitch_deg": 16
+        },
+        "B": {
+          "tile": 16,
+          "frame": 786,
+          "time_s": 26.2,
+          "knee_deg_lr": [30, 26],
+          "pelvis_pitch_deg": 13
+        }
+      }
+    }
+  }
+}

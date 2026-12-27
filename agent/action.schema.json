@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "content": { "type": "string" },
+    "plan": { "type": ["string", "null"] },
+    "code": { "type": "string" }
+  },
+  "required": ["content", "plan", "code"],
+  "additionalProperties": false
+}

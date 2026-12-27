@@ -1,0 +1,193 @@
+{
+  "task": "H10",
+  "entry": "take_toy",
+  "sources": {
+    "A": "episode_000000",
+    "B": "episode_000001"
+  },
+  "recovery_origin": "inferred",
+  "nodes": {
+    "take_toy": {
+      "when": "The teddy is on the left lamp table.",
+      "guidance": "Lower through the knees and grasp the teddy's middle with the right hand while keeping the blue box in view.",
+      "next": "load_toy",
+      "recovery": {
+        "when": "The hand catches only an ear.",
+        "to": "take_toy",
+        "guidance": "Approach beside the torso below the arms."
+      },
+      "examples": {
+        "A": {
+          "tile": 3,
+          "frame": 299,
+          "time_s": 9.97,
+          "knee_deg_lr": [43, 42],
+          "pelvis_pitch_deg": 32
+        },
+        "B": {
+          "tile": 3,
+          "frame": 482,
+          "time_s": 16.07,
+          "knee_deg_lr": [58, 72],
+          "pelvis_pitch_deg": 34
+        }
+      }
+    },
+    "load_toy": {
+      "when": "The teddy moves with the right hand.",
+      "guidance": "Raise it above the blue box on the stool, lower it inside and release. Clear the fingers from the opening.",
+      "next": "align_box",
+      "recovery": {
+        "when": "The teddy lands on the rim.",
+        "to": "take_toy",
+        "guidance": "Take the body again and move fully inside the opening."
+      },
+      "examples": {
+        "A": {
+          "tile": 5,
+          "frame": 526,
+          "time_s": 17.53,
+          "knee_deg_lr": [28, 23],
+          "pelvis_pitch_deg": 23
+        },
+        "B": {
+          "tile": 6,
+          "frame": 827,
+          "time_s": 27.57,
+          "knee_deg_lr": [15, 21],
+          "pelvis_pitch_deg": 21
+        }
+      }
+    },
+    "align_box": {
+      "when": "The teddy is inside and the box is still on the stool.",
+      "guidance": "Turn to face the box squarely. Free both arms and lower the pelvis until both side cutouts are reachable.",
+      "next": "lift_box",
+      "recovery": {
+        "when": "The two side grips are at unequal distances.",
+        "to": "align_box",
+        "guidance": "Center the hips and spread the wrists outside both ends."
+      },
+      "examples": {
+        "A": {
+          "tile": 8,
+          "frame": 629,
+          "time_s": 20.97,
+          "knee_deg_lr": [15, 11],
+          "pelvis_pitch_deg": 1
+        },
+        "B": {
+          "tile": 9,
+          "frame": 1319,
+          "time_s": 43.97,
+          "knee_deg_lr": [104, 110],
+          "pelvis_pitch_deg": 0
+        }
+      }
+    },
+    "lift_box": {
+      "when": "Both hands are aligned with the box sides.",
+      "guidance": "Engage the opposite side grips together and rise through the legs. Keep the rim level so the toy stays inside.",
+      "next": "carry_box",
+      "recovery": {
+        "when": "One end lifts first.",
+        "to": "align_box",
+        "guidance": "Rest the load on the stool and equalize the two grips."
+      },
+      "examples": {
+        "A": {
+          "tile": 10,
+          "frame": 1173,
+          "time_s": 39.1,
+          "knee_deg_lr": [93, 91],
+          "pelvis_pitch_deg": 8
+        },
+        "B": {
+          "tile": 11,
+          "frame": 1685,
+          "time_s": 56.17,
+          "knee_deg_lr": [73, 78],
+          "pelvis_pitch_deg": 23
+        }
+      }
+    },
+    "carry_box": {
+      "when": "The loaded box clears the stool.",
+      "guidance": "Walk to the desk with both elbows supporting the sides and the opening upright. Keep the load close through the turn.",
+      "next": "place_box",
+      "recovery": {
+        "when": "The load tilts or begins to slip.",
+        "to": "lift_box",
+        "guidance": "Recover even pressure and level the rim before progressing."
+      },
+      "examples": {
+        "A": {
+          "tile": 12,
+          "frame": 1881,
+          "time_s": 62.7,
+          "knee_deg_lr": [45, 29],
+          "pelvis_pitch_deg": 0
+        },
+        "B": {
+          "tile": 12,
+          "frame": 1926,
+          "time_s": 64.2,
+          "knee_deg_lr": [26, 20],
+          "pelvis_pitch_deg": 4
+        }
+      }
+    },
+    "place_box": {
+      "when": "The loaded box is above the desk.",
+      "guidance": "Lower both arms together until the base rests fully on the desk. Unhook both hands outward.",
+      "next": "clear",
+      "recovery": {
+        "when": "A corner catches the desk edge.",
+        "to": "carry_box",
+        "guidance": "Lift it clear and align the footprint over the desk."
+      },
+      "examples": {
+        "A": {
+          "tile": 14,
+          "frame": 2574,
+          "time_s": 85.8,
+          "knee_deg_lr": [29, 28],
+          "pelvis_pitch_deg": 4
+        },
+        "B": {
+          "tile": 14,
+          "frame": 2832,
+          "time_s": 94.4,
+          "knee_deg_lr": [55, 68],
+          "pelvis_pitch_deg": -3
+        }
+      }
+    },
+    "clear": {
+      "when": "The loaded box rests on the desk.",
+      "guidance": "Retract both hands and leave the teddy inside while the box settles.",
+      "next": null,
+      "recovery": {
+        "when": "A finger remains hooked.",
+        "to": "place_box",
+        "guidance": "Unload the side and uncurl before retracting."
+      },
+      "examples": {
+        "A": {
+          "tile": 16,
+          "frame": 2821,
+          "time_s": 94.03,
+          "knee_deg_lr": [10, 9],
+          "pelvis_pitch_deg": 1
+        },
+        "B": {
+          "tile": 16,
+          "frame": 2889,
+          "time_s": 96.3,
+          "knee_deg_lr": [21, 22],
+          "pelvis_pitch_deg": -1
+        }
+      }
+    }
+  }
+}

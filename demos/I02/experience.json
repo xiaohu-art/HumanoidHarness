@@ -1,0 +1,167 @@
+{
+  "task": "I02",
+  "entry": "locate",
+  "sources": {
+    "A": "episode_000000",
+    "B": "episode_000001"
+  },
+  "recovery_origin": "inferred",
+  "nodes": {
+    "locate": {
+      "when": "The target part still lies among the source trays.",
+      "guidance": "Find a perforated rectangular block in source bin 5. Use the rows of holes to orient the right palm across the narrow dimension.",
+      "next": "pick",
+      "recovery": {
+        "when": "The selected tray does not match the part shape.",
+        "to": "locate",
+        "guidance": "Scan along the workbench and identify a single exposed part before reaching."
+      },
+      "examples": {
+        "A": {
+          "tile": 3,
+          "frame": 144,
+          "time_s": 4.8,
+          "knee_deg_lr": [18, 12],
+          "pelvis_pitch_deg": -2
+        },
+        "B": {
+          "tile": 3,
+          "frame": 132,
+          "time_s": 4.4,
+          "knee_deg_lr": [24, 18],
+          "pelvis_pitch_deg": -1
+        }
+      }
+    },
+    "pick": {
+      "when": "One manifold is accessible and the hand is empty.",
+      "guidance": "Bring the fingers down either side of one block, seat the palm over its center and close around the edges.",
+      "next": "extract",
+      "recovery": {
+        "when": "The fingers hit a tray wall or catch two parts.",
+        "to": "locate",
+        "guidance": "Reopen over the clear side of a single manifold."
+      },
+      "examples": {
+        "A": {
+          "tile": 6,
+          "frame": 304,
+          "time_s": 10.13,
+          "knee_deg_lr": [24, 9],
+          "pelvis_pitch_deg": -4
+        },
+        "B": {
+          "tile": 5,
+          "frame": 255,
+          "time_s": 8.5,
+          "knee_deg_lr": [20, 9],
+          "pelvis_pitch_deg": -7
+        }
+      }
+    },
+    "extract": {
+      "when": "The right hand has closed around the manifold.",
+      "guidance": "Lift vertically past the bin walls. Let the fingers support the block underneath and keep the long end clear of the cart handle.",
+      "next": "transfer",
+      "recovery": {
+        "when": "The part stays on the tray as the wrist lifts.",
+        "to": "pick",
+        "guidance": "Lower onto the exposed section and deepen the wrap."
+      },
+      "examples": {
+        "A": {
+          "tile": 9,
+          "frame": 433,
+          "time_s": 14.43,
+          "knee_deg_lr": [17, 11],
+          "pelvis_pitch_deg": -4
+        },
+        "B": {
+          "tile": 7,
+          "frame": 337,
+          "time_s": 11.23,
+          "knee_deg_lr": [12, 11],
+          "pelvis_pitch_deg": -5
+        }
+      }
+    },
+    "transfer": {
+      "when": "One manifold is moving with the hand above the tray.",
+      "guidance": "Turn with the part close to the palm. Approach the shallow receiving bin on the adjacent cart from its open side, clear of the push bar.",
+      "next": "deposit",
+      "recovery": {
+        "when": "The part separates from the hand.",
+        "to": "pick",
+        "guidance": "Locate the fallen part in live views and lower with the knees to grasp it where it rests."
+      },
+      "examples": {
+        "A": {
+          "tile": 12,
+          "frame": 649,
+          "time_s": 21.63,
+          "knee_deg_lr": [14, 14],
+          "pelvis_pitch_deg": 0
+        },
+        "B": {
+          "tile": 10,
+          "frame": 529,
+          "time_s": 17.63,
+          "knee_deg_lr": [49, 24],
+          "pelvis_pitch_deg": -4
+        }
+      }
+    },
+    "deposit": {
+      "when": "The right hand is over the cart's receiving bin.",
+      "guidance": "Center the entire manifold within the bin outline. Lower near the bottom and open the fingers without striking the rim.",
+      "next": "clear",
+      "recovery": {
+        "when": "An end projects outside the receiving bin.",
+        "to": "transfer",
+        "guidance": "Lift above the rim and adjust the wrist toward the bin center."
+      },
+      "examples": {
+        "A": {
+          "tile": 14,
+          "frame": 779,
+          "time_s": 25.97,
+          "knee_deg_lr": [17, 13],
+          "pelvis_pitch_deg": 0
+        },
+        "B": {
+          "tile": 14,
+          "frame": 764,
+          "time_s": 25.47,
+          "knee_deg_lr": [17, 16],
+          "pelvis_pitch_deg": -3
+        }
+      }
+    },
+    "clear": {
+      "when": "The manifold is inside the receiving bin.",
+      "guidance": "Withdraw upward, leaving the part independent of the fingers and stably supported for a full second.",
+      "next": null,
+      "recovery": {
+        "when": "The part hangs on the rim or follows the hand.",
+        "to": "deposit",
+        "guidance": "Lower inside the bin and free the trapped edge before opening wider."
+      },
+      "examples": {
+        "A": {
+          "tile": 16,
+          "frame": 866,
+          "time_s": 28.87,
+          "knee_deg_lr": [20, 13],
+          "pelvis_pitch_deg": -6
+        },
+        "B": {
+          "tile": 16,
+          "frame": 794,
+          "time_s": 26.47,
+          "knee_deg_lr": [19, 15],
+          "pelvis_pitch_deg": -4
+        }
+      }
+    }
+  }
+}

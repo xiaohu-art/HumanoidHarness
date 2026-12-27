@@ -1,0 +1,193 @@
+{
+  "task": "R08",
+  "entry": "open",
+  "sources": {
+    "A": "episode_000000",
+    "B": "episode_000001"
+  },
+  "recovery_origin": "inferred",
+  "nodes": {
+    "open": {
+      "when": "The drink is behind the closed freezer door.",
+      "guidance": "Grasp the vertical door handle with the left hand and draw it outward while shifting out of the glass panel's sweep.",
+      "next": "access",
+      "recovery": {
+        "when": "The panel remains closed.",
+        "to": "open",
+        "guidance": "Bring the fingers fully behind the handle and step back with the pull."
+      },
+      "examples": {
+        "A": {
+          "tile": 3,
+          "frame": 305,
+          "time_s": 10.17,
+          "knee_deg_lr": [14, 17],
+          "pelvis_pitch_deg": 1
+        },
+        "B": {
+          "tile": 3,
+          "frame": 263,
+          "time_s": 8.77,
+          "knee_deg_lr": [10, 9],
+          "pelvis_pitch_deg": -2
+        }
+      }
+    },
+    "access": {
+      "when": "The door has separated from its frame.",
+      "guidance": "Guide the door clear of the selected drink. Turn toward the shelf and leave a free path for the right arm.",
+      "next": "pick",
+      "recovery": {
+        "when": "The panel narrows the opening.",
+        "to": "open",
+        "guidance": "Recover left-hand control of the handle and widen the gap."
+      },
+      "examples": {
+        "A": {
+          "tile": 5,
+          "frame": 388,
+          "time_s": 12.93,
+          "knee_deg_lr": [13, 14],
+          "pelvis_pitch_deg": 0
+        },
+        "B": {
+          "tile": 5,
+          "frame": 342,
+          "time_s": 11.4,
+          "knee_deg_lr": [12, 17],
+          "pelvis_pitch_deg": -1
+        }
+      }
+    },
+    "pick": {
+      "when": "The designated bottle is reachable through the open door.",
+      "guidance": "Bend at the knees and thread the right hand into the shelf. Wrap around the bottle body and lift just above the lip.",
+      "next": "extract",
+      "recovery": {
+        "when": "The palm hits a neighboring bottle or shelf.",
+        "to": "access",
+        "guidance": "Recenter in front of the target and align the wrist with the opening."
+      },
+      "examples": {
+        "A": {
+          "tile": 9,
+          "frame": 1104,
+          "time_s": 36.8,
+          "knee_deg_lr": [24, 26],
+          "pelvis_pitch_deg": 21
+        },
+        "B": {
+          "tile": 9,
+          "frame": 1026,
+          "time_s": 34.2,
+          "knee_deg_lr": [47, 52],
+          "pelvis_pitch_deg": 17
+        }
+      }
+    },
+    "extract": {
+      "when": "The bottle follows the right palm inside the freezer.",
+      "guidance": "Draw the drink through the opening before standing. Keep the base and cap clear of the shelf and door frame.",
+      "next": "carry",
+      "recovery": {
+        "when": "The drink remains behind the shelf edge.",
+        "to": "pick",
+        "guidance": "Deepen the barrel grip and raise the base clear before pulling."
+      },
+      "examples": {
+        "A": {
+          "tile": 11,
+          "frame": 1178,
+          "time_s": 39.27,
+          "knee_deg_lr": [71, 54],
+          "pelvis_pitch_deg": 3
+        },
+        "B": {
+          "tile": 10,
+          "frame": 1042,
+          "time_s": 34.73,
+          "knee_deg_lr": [57, 91],
+          "pelvis_pitch_deg": 14
+        }
+      }
+    },
+    "carry": {
+      "when": "The entire drink is outside the freezer.",
+      "guidance": "Turn toward the designated checkout counter and guide the drink over the clear surface beside the terminal.",
+      "next": "place",
+      "recovery": {
+        "when": "The drink slips while turning.",
+        "to": "pick",
+        "guidance": "Locate the bottle at its current position and wrap its barrel again."
+      },
+      "examples": {
+        "A": {
+          "tile": 13,
+          "frame": 1809,
+          "time_s": 60.3,
+          "knee_deg_lr": [27, 28],
+          "pelvis_pitch_deg": -3
+        },
+        "B": {
+          "tile": 13,
+          "frame": 1890,
+          "time_s": 63.0,
+          "knee_deg_lr": [29, 20],
+          "pelvis_pitch_deg": 5
+        }
+      }
+    },
+    "place": {
+      "when": "The bottle is above the intended counter.",
+      "guidance": "Orient the bottle vertically and lower the base onto the countertop before opening the right hand.",
+      "next": "clear",
+      "recovery": {
+        "when": "The base is on the counter lip.",
+        "to": "carry",
+        "guidance": "Move farther onto clear counter space while retaining support."
+      },
+      "examples": {
+        "A": {
+          "tile": 14,
+          "frame": 1968,
+          "time_s": 65.6,
+          "knee_deg_lr": [30, 24],
+          "pelvis_pitch_deg": 2
+        },
+        "B": {
+          "tile": 14,
+          "frame": 1912,
+          "time_s": 63.73,
+          "knee_deg_lr": [23, 15],
+          "pelvis_pitch_deg": 5
+        }
+      }
+    },
+    "clear": {
+      "when": "The bottle stands free on the counter.",
+      "guidance": "Keep the hand away from the bottle as it settles upright.",
+      "next": null,
+      "recovery": {
+        "when": "The drink leans with the hand.",
+        "to": "place",
+        "guidance": "Restore base support before withdrawing fully."
+      },
+      "examples": {
+        "A": {
+          "tile": 16,
+          "frame": 2171,
+          "time_s": 72.37,
+          "knee_deg_lr": [11, 11],
+          "pelvis_pitch_deg": -1
+        },
+        "B": {
+          "tile": 16,
+          "frame": 2051,
+          "time_s": 68.37,
+          "knee_deg_lr": [13, 12],
+          "pelvis_pitch_deg": -3
+        }
+      }
+    }
+  }
+}
