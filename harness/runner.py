@@ -1,4 +1,4 @@
-"""Run one policy episode with generated Python isolated from the simulator."""
+"""Evaluate a policy in real time with Python isolated from the simulator."""
 
 from collections.abc import Callable
 from contextlib import closing, nullcontext
@@ -26,25 +26,13 @@ class Runner:
         max_turns: int = 50,
         rgbd: bool = False,
         viser: bool = False,
-        mode: str = "evaluation",
     ) -> dict:
         """Run Python actions until the environment ends or the turn budget runs out."""
-        if mode not in ("evaluation", "collection"):
-            raise ValueError(f"Unknown run mode: {mode}")
-        if hasattr(policy, "set_run_mode"):
-            policy.set_run_mode(mode)
-        self.recorder.start_episode(self.adapter, policy, mode=mode)
-        dataset = None
+        self.recorder.start_episode(self.adapter, policy)
         reason, error = "error", None
         try:
             self.adapter.reset(autonomous=True)
-            if mode == "collection":
-                from .dataset import EpisodeWriter
-
-                dataset = EpisodeWriter(
-                    self.recorder.directory / "dataset", self.adapter
-                )
-            simulation = Simulation(self.adapter, dataset=dataset)
+            simulation = Simulation(self.adapter)
             robot = RobotTools(self.adapter, simulation=simulation)
             display = nullcontext()
             if viser:
@@ -52,7 +40,6 @@ class Runner:
 
                 display = live_view(simulation)
             with (
-                dataset if dataset is not None else nullcontext(),
                 closing(robot),
                 closing(FKViewer()) if rgbd else nullcontext() as fk,
                 sandbox(robot) as session,
@@ -67,7 +54,7 @@ class Runner:
         finally:
             outcome = self.adapter.finish("system_error" if reason == "error" else "manual")
             result = self.recorder.finish_episode(
-                reason, self.adapter.observe(), outcome, error, dataset=dataset
+                reason, self.adapter.observe(), outcome, error
             )
         return result
 
@@ -95,9 +82,7 @@ class Runner:
             try:
                 code = policy(feedback)
             finally:
-                self.recorder.record_session(
-                    getattr(policy, "thread_id", None), getattr(policy, "stage", None)
-                )
+                self.recorder.record_session(getattr(policy, "thread_id", None))
             # The task may have ended while the policy was deciding.
             done = simulation.done
             has_code = isinstance(code, str) and bool(code.strip())
@@ -115,8 +100,6 @@ class Runner:
                 error = "The episode is still active. Supply nonempty Python code."
                 continue
 
-            if simulation.dataset is not None:
-                simulation.dataset.begin_turn(turn + 1, plan, code)
             start = simulation.observe()["sim_time"]
             output, error = session.execute(code)
             end = simulation.observe()["sim_time"]

@@ -39,12 +39,16 @@ class ExperienceGraph:
                     raise ValueError(f"Invalid frame reference in {task_id}/{name}")
 
     def action_schema(self, base: Path) -> Path:
-        """Constrain the collection-only stage field to the current task."""
+        """Only search may select an experience stage and rewind a prior action."""
         schema = json.loads(base.read_text())
         stage = {"type": "string", "enum": list(self.nodes)}
-        schema["properties"] = {"stage": stage, **schema["properties"]}
-        schema["required"].insert(0, "stage")
-        path = self.session / "collection.schema.json"
+        schema["properties"] = {
+            "stage": stage,
+            "rewind_to": {"type": ["integer", "null"]},
+            **schema["properties"],
+        }
+        schema["required"] = list(schema["properties"])
+        path = self.session / "search.schema.json"
         path.write_text(json.dumps(schema))
         return path
 

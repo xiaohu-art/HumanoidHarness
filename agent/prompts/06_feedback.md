@@ -25,12 +25,12 @@ measured state.
 ## Execution result
 
 `output` contains captured text up to 65,536 characters. `error` is null on
-normal return. A Python error ends that turn's code. Earlier assignments,
-commands, object motion and elapsed simulation time are not rolled back.
+normal return. A Python error stops the current cell. In real-time evaluation, earlier
+assignments and movements remain in effect.
 
 When the goal appears achieved, preserve it through a stable follow-through
 using `robot.move`. Keep supporting a held object or keep hands clear after
-release. In collection, repeated observations alone cannot advance time.
+release. During search, observation alone cannot advance time.
 If you still receive turns, check the target, placement, release and stability
 against the instruction. Correct any remaining error or recover from a failed
 attempt without disturbing a correct result.

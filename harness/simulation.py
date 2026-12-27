@@ -1,4 +1,4 @@
-"""Real-time evaluation and synchronous, action-driven collection."""
+"""Real-time evaluation and synchronous search."""
 
 from copy import copy
 from threading import Condition, Event, Thread
@@ -6,11 +6,11 @@ from time import monotonic
 
 
 class Simulation:
-    """Run a background clock only for evaluation. Collection owns its GL context."""
+    """Run a background clock only for evaluation. Search records actions on demand."""
 
-    def __init__(self, adapter, *, dataset=None):
+    def __init__(self, adapter, *, record=None):
         self.adapter = adapter
-        self.dataset = dataset
+        self.record = record
         self.step_condition = Condition()
         self.stop_event = Event()
         self.control_thread = Thread(target=self.control_loop, name="dojo-control")
@@ -18,13 +18,13 @@ class Simulation:
         self.step_count = 0
 
     def __enter__(self):
-        if self.dataset is None:
+        if self.record is None:
             self.control_thread.start()
         return self
 
     def __exit__(self, *exc):
         self.stop_event.set()
-        if self.dataset is None:
+        if self.record is None:
             self.control_thread.join()
         if self.thread_error is not None:
             raise self.thread_error
@@ -84,12 +84,12 @@ class Simulation:
                 return self.adapter.observe()
             self.adapter.controller.start_move(move)
             end = self.step_count + move.steps
-            if self.dataset is None:
+            if self.record is None:
                 self.step_condition.wait_for(lambda: self.step_count >= end or self.done)
                 return self.adapter.observe()
         while self.step_count < end and not self.done:
             with self.step_condition:
-                if self.adapter.step_control(record=self.dataset.record):
+                if self.adapter.step_control(record=self.record):
                     self.step_count += 1
             if self.adapter.viewer:
                 self.adapter.viewer.wait(self.adapter.control_period)

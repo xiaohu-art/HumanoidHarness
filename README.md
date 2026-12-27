@@ -18,13 +18,18 @@ The [ARDY worker](harness/planner/worker.py) loads the [motion generator](harnes
 
 ## Run
 
-From `humanoid-harness/`, run [run.py](run.py) with a signed-in local Codex CLI and the environment in the adjacent `SONIC/` directory. Pass a Full40 task ID with `--task`. The adapter loads the corresponding task instruction.
+Run either command from the repository root with a signed-in local Codex CLI. The entry points use the adjacent `SONIC/envs/eval-sim` Python environment when installed. The adapter loads the instruction for the public Full40 task ID.
 
-```bash
-../SONIC/envs/eval-sim/bin/python -B run.py --task H01 --viewer
-```
+| Command | Purpose |
+| --- | --- |
+| `python collect.py --task H07` | Search with rollback, then record and verify one successful demonstration |
+| `python run.py --task H07` | Evaluate in real time while the simulator continues during inference |
 
-Use `--max-turns` to limit policy calls (default 50). The online monitor allows up to 180 seconds of simulation time. For headless GPU rendering, omit `--viewer` and set `MUJOCO_GL=egl`.
+### Evaluate a policy
+
+Use [run.py](run.py) for a single live episode. Pass `--viewer` to see the MuJoCo scene or `--viser` for the live camera and FK views.
+
+Both commands accept `--max-turns` (default 50). The online monitor allows up to 180 seconds of simulation time per trajectory. Headless runs default to EGL.
 
 The runner uses Linux user namespaces, Bubblewrap (`/usr/bin/bwrap`) and `libseccomp.so.2`. This setup was tested on Ubuntu 22.04 with the adjacent Python 3.11 environment and the standalone Codex CLI 0.179.0. Sandbox startup failure stops the episode.
 
@@ -33,22 +38,25 @@ The runner uses Linux user namespaces, Bubblewrap (`/usr/bin/bwrap`) and `libsec
 Git tracks each task's `demos/<task>/experience.json`. Before collecting on a fresh checkout, copy the matching `episode_000000.png` and `episode_000001.png` reference sheets into that same directory. The images, raw demonstrations and `rollouts/` stay local.
 
 ```bash
-../SONIC/envs/eval-sim/bin/python -B run.py --task H01 --mode collection
+python collect.py --task H07 --max-turns 50
 ```
 
-The default `--mode evaluation` keeps the simulation running during inference. In `--mode collection`, only `robot.move()` advances the clock. Each control step records the pre-action observation and the action applied at that instant. Rendering or encoding can slow wall time without skipping samples. The Python equivalent is `Runner(adapter).run(policy, mode="collection", rgbd=True)`.
+1. [Search](harness/search.py) starts with the task demonstrations and a live observation. Only `robot.move()` advances the simulation. Each physical turn creates a checkpoint before the movement. Search holds Action78 samples in memory.
+2. Codex reviews the new views and chooses whether to continue or rewind. Set `rewind_to` to a turn listed in `search.checkpoints` to discard that turn and all its descendants. The host also rewinds a movement if its cell fails or the task ends unsuccessfully. A [checkpoint](adapter/checkpoint.py) restores physics, scene effects, SONIC state, measured ARDY history and the online monitor. The next turn receives fresh images and `search.restored`. The conversation persists across rewinds. The Python interpreter and cached masks are cleared.
+3. On online success, [collection](harness/collection.py) plays the surviving actions in a fresh scene and records only the selected movement labels. A separate [replay](harness/replay.py) checks the saved action stream, measured states, frame count and online result before the episode is moved into `rollouts/<task>/`.
+4. Each policy response consumes one turn, including observations and rewinds. If the turn budget runs out, the CLI exits with status 1 and creates no episode. Progress goes to stderr. The final JSON goes to stdout.
 
-On the first collection turn, Codex studies two [official teleoperation demonstrations](https://huggingface.co/datasets/HumanoidLab/HumanoidDojo/tree/40ac5eceae431d9e6c55fd044b380a146c682b39) under [demos/](demos/), indexed by the public `--task` ID. Each task contains Humanoid-Main 30 Hz episodes 0 and 1. Each PNG pairs 16 chronological ego frames from the MP4 with G1 poses reconstructed from the corresponding Parquet joint angles and projected gravity. The poses show body configuration without absolute position or heading. See the [collection rules](agent/prompts/collection.md).
+On the first collection turn, Codex studies two [official teleoperation demonstrations](https://huggingface.co/datasets/HumanoidLab/HumanoidDojo/tree/40ac5eceae431d9e6c55fd044b380a146c682b39) under [demos/](demos/), indexed by the public `--task` ID. Each task contains Humanoid-Main 30 Hz episodes 0 and 1. Each PNG pairs 16 chronological ego frames from the MP4 with G1 poses reconstructed from the corresponding Parquet joint angles and projected gravity. The poses show body configuration without absolute position or heading. See the [search rules](agent/prompts/search.md).
 
 Each successful, nonempty collection saves `rollouts/<task>/episode_<number>/whole_body.mp4` next to `dataset/`. This third-person view follows the robot at 1280 × 720 and 50 fps. Frame numbers match the training cameras and pre-action states. The CLI and `result.json` give the path in `whole_body_video`. This review video stays outside the policy inputs and the LeRobot dataset.
 
-[EpisodeWriter](harness/dataset.py) publishes one [LeRobot v3](https://huggingface.co/docs/lerobot/lerobot-dataset-v3) dataset per successful run at `rollouts/<task>/episode_<number>/dataset/`. The CLI reports `dataset` and `frames`. Only episodes with online status `SUCCESS` and at least one recorded frame publish a dataset and a whole-body video. Other runs keep diagnostic logs. The supplied environment has PyArrow 20.0.0 and pandas 2.3.3. The host provides FFmpeg with libx264 and ffprobe.
+[EpisodeWriter](harness/dataset.py) publishes one [LeRobot v3](https://huggingface.co/docs/lerobot/lerobot-dataset-v3) dataset per successful run at `rollouts/<task>/episode_<number>/dataset/`. The CLI reports `dataset` and `frames`. Only episodes with online status `SUCCESS` and at least one recorded frame publish a dataset and a whole-body video. The supplied environment has PyArrow 20.0.0 and pandas 2.3.3. The host provides FFmpeg with libx264 and ffprobe.
 
 | Stream | Contents |
 | --- | --- |
 | `data/chunk-000/file-000.parquet` | One row every 20 ms. The timestamp starts at zero. `observation.state` has 43 joint angles and projected gravity. `action` has 64 SONIC values and 14 finger targets. Joint velocities follow the same 43-joint order as the state. The two IMU fields contain angular velocity and linear acceleration. See [joint ordering](../SONIC/README.md). |
 | `videos/observation.images.{ego,left_wrist,right_wrist}/` | Synchronized 50 Hz H.264 RGB streams. Ego is 640 × 360 and each wrist is 640 × 480. |
-| `meta/turns.parquet` | One row per executed Python cell, including zero-step cells. `from_frame` is inclusive and `to_frame` exclusive. `source.turn` links frames to one-based turns in `cells.jsonl`. Turn zero denotes direct action replay. |
+| `meta/turns.parquet` | One row per retained movement turn. Replayed numeric actions have an empty Python code field. `from_frame` is inclusive and `to_frame` exclusive. `source.turn` links frames to one-based turns in `cells.jsonl`. Turn zero denotes direct action replay. |
 | `language_persistent` | A new `plan` and its start time, stored as a structured list in the turn table and a JSON string on each frame of that turn. Count it once at `from_frame`. Turns with a null plan or zero frames have an empty list. |
 | `meta/initial.npz` | Private initial MuJoCo integration state and hand targets for local replay. The agent never receives this file. |
 
@@ -96,7 +104,7 @@ MUJOCO_GL=egl ../SONIC/envs/eval-sim/bin/python -m harness.viser_viewer rollouts
 
 Each call sends the synchronized RGB and FK images, measured state, turn number and previous execution output and error. The agent resumes the same session by `thread_id`, which is included in the final JSON. Codex manages the conversation history.
 
-The [base response schema](agent/action.schema.json) requires three fields in a single reply. `content` logs the current operation. `plan` describes the visible situation and next physical goal in English when motion begins, the subtask changes, the user intervenes or the robot starts a recovery. A movement to reveal an obscured contact point also gets a label. If a new view changes the next action, label that action with the visible cue and correction. Observation alone, routine continuation and code fixes use `null`. Only `plan` supplies the training annotation. Every turn requires executable Python in `code`. The environment determines completion. While a task appears complete, the agent should preserve the goal and allow time for stability checks.
+The [base response schema](agent/action.schema.json) requires three fields in a single reply. `content` logs the current operation. `plan` describes the visible situation and next physical goal in English when motion begins, the subtask changes, the user intervenes or the robot starts a recovery. A movement to reveal an obscured contact point also gets a label. If a new view changes the next action, label that action with the visible cue and correction. Observation alone, routine continuation and code fixes use `null`. Only `plan` supplies the training annotation. Action and observation turns require executable Python in `code`. Search adds `stage` and `rewind_to`. A rewind takes an empty `code` string and a null `plan`. The environment determines completion. While a task appears complete, the agent should preserve the goal and allow time for stability checks.
 
 ### Task experience during collection
 
@@ -124,7 +132,7 @@ Custom Python policy callbacks run on the host and must be trusted. Isolation ap
 
 ## Episode records
 
-[Recorder](harness/recorder.py) saves each run under `rollouts/<task>/episode_00001/` and increments the episode number for subsequent runs. The final CLI output includes the absolute `episode_dir`. In Python, pass `rollouts_dir` to `Runner` to change the root directory.
+[Recorder](harness/recorder.py) saves each run under `rollouts/<task>/episode_00001/` and increments the episode number for subsequent runs. The final CLI output includes the absolute `episode_dir`. In Python, pass `rollouts_dir` to `Runner` or `harness.search.collect` to change the root directory.
 
 | File | Contents |
 | --- | --- |
@@ -135,15 +143,16 @@ Custom Python policy callbacks run on the host and must be trusted. Isolation ap
 | `pictures/000_fk.png` | The corresponding FK image sent to Codex |
 | `transcript.json` | Prompt, observations, image references, Python actions and execution feedback in conversation order |
 | `cells.jsonl` | One line per executed cell with `image`, `left_wrist_image`, `right_wrist_image` and `fk_image` paths, `content`, `plan`, `code`, output, error and three simulation timestamps in seconds |
+| `search.json` | Search trials and independent replay result for a verified collection. The `kept` flag in Codex trials identifies the selected movements. |
 | `result.json` | Stop reason, final measured state, online outcome, success flag, dataset paths and any episode-level error |
 
-The runner records one synchronized set of four PNGs per policy call and passes their paths directly to Codex. The CLI returns the session ID and response through JSONL. During evaluation, camera and FK rendering, recording and image encoding run outside the simulation lock.
+During evaluation the runner records one synchronized set of four PNGs per policy call. Search keeps the live views temporary and regenerates the pictures at the start of each retained turn during recording. The CLI returns the session ID and response through JSONL. During evaluation, camera and FK rendering, recording and image encoding run outside the simulation lock.
 
 In `cells.jsonl`, `observation_time` is the timestamp of the input frame and robot state. `execution_start_time` and `execution_end_time` bracket the Python cell. In evaluation, the difference between observation and execution start includes image encoding, inference and scheduling. In collection, these timestamps match. A fast cell can start and end in the same control period.
 
-The transcript stores the execution log in `assistant.content`, the optional label in `assistant.plan` and each executed snippet as a single `python` tool call for the [Fast-RUA exporter](https://github.com/roboterax/Fast-RUA/blob/main/sft/scripts/export_episodes_to_sft.py). The exporter numbers assistant turns from one, so cell 1 references `pictures/000.png`. The runner marks late replies and replies with missing or blank code as discarded and preserves their content without a tool call. Failed episodes remain available for analysis.
+The transcript stores the execution log in `assistant.content`, the optional label in `assistant.plan` and each executed snippet as a single `python` tool call for the [Fast-RUA exporter](https://github.com/roboterax/Fast-RUA/blob/main/sft/scripts/export_episodes_to_sft.py). The exporter numbers assistant turns from one, so cell 1 references `pictures/000.png`. The evaluation runner marks late replies and replies with missing or blank code as discarded and preserves their content without a tool call. Failed real-time evaluations remain available for analysis. Collection publishes only verified successes.
 
-## Episode runner
+## Real-time evaluation runner
 
 [Runner](harness/runner.py) resets the adapter, calls a policy repeatedly, executes each returned Python snippet and finalizes the task. The caller owns the adapter's lifetime.
 

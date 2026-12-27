@@ -14,15 +14,27 @@ ACTION_SCHEMA = Path(__file__).with_name("action.schema.json")
 
 
 class Agent:
-    """Return Python actions for Runner using the current camera and robot state."""
+    """Choose a live action or, in search, request a rewind before acting again."""
 
-    def __init__(self):
+    def __init__(self, *, search=False):
         prompts = Path(__file__).with_name("prompts")
-        self.template = "\n\n".join(
+        template = "\n\n".join(
             path.read_text().strip() for path in sorted(prompts.glob("[0-9][0-9]_*.md"))
         ).replace("{{G1_URDF}}", kinematic_urdf())
-        self.collection_rules = (prompts / "collection.md").read_text().strip()
-        self.set_run_mode("evaluation")
+        self.search = search
+        self.graph = None
+        self.stage = self.rewind_to = None
+        self.schema = ACTION_SCHEMA
+        clock = (
+            "During search, only robot.move advances the simulation. A rewind "
+            "restores a checkpoint and consumes a turn without taking an action."
+            if search
+            else "In evaluation, simulation continues during inference, Python "
+            "execution and ARDY generation. Live state can differ from the turn snapshot."
+        )
+        self.prompt = template.replace("{{SIMULATION_CLOCK}}", clock)
+        if search:
+            self.prompt += "\n\n" + (prompts / "search.md").read_text().strip()
         self.action_summary = ""
         self.plan: str | None = None
         self.thread_id = None
@@ -31,22 +43,6 @@ class Agent:
         self.model = (
             tomllib.loads(config.read_text()).get("model") if config.is_file() else None
         )
-
-    def set_run_mode(self, mode):
-        self.mode = mode
-        self.graph = None
-        self.stage = None
-        self.schema = ACTION_SCHEMA
-        clock = (
-            "In collection, simulation time advances only during control steps "
-            "requested by `robot.move`. Inference and sensing do not advance it."
-            if mode == "collection"
-            else "In evaluation, simulation continues during inference, Python "
-            "execution and ARDY generation. Live state can differ from the turn snapshot."
-        )
-        self.prompt = self.template.replace("{{SIMULATION_CLOCK}}", clock)
-        if self.mode == "collection":
-            self.prompt += "\n\n" + self.collection_rules
 
     def __call__(self, feedback: dict) -> str:
         images = {
@@ -59,17 +55,20 @@ class Agent:
             key: feedback[key] for key in ("turn", "state", "output", "error")
         }
         sections = []
-        self.stage = None
+        self.stage = self.rewind_to = None
         if feedback["turn"] == 0:
             self.thread_id = None
             self.session = TemporaryDirectory(prefix="dojo-codex-")
             directory = Path(self.session.name)
             (directory / "system.md").write_text(self.prompt)
             sections.append("## Task\n\n" + feedback["instruction"])
-            if self.mode == "collection":
+            if self.search:
                 self.graph = ExperienceGraph(feedback["task_id"], directory)
                 self.schema = self.graph.action_schema(ACTION_SCHEMA)
         if self.graph is not None:
+            observation["search"] = feedback["search"]
+            if restored := feedback["search"]["restored"]:
+                self.graph.select(restored["stage"])
             context, references = self.graph.retrieve(feedback["turn"])
             sections.append(context)
             images.update(references)
@@ -81,6 +80,7 @@ class Agent:
         if self.graph is not None:
             self.graph.select(action["stage"])
             self.stage = self.graph.stage
+            self.rewind_to = action["rewind_to"]
         self.action_summary = action["content"]
         self.plan = (action["plan"] or "").strip() or None
         return action["code"]

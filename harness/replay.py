@@ -70,9 +70,11 @@ def reset_for_replay(adapter, root):
     mujoco.mj_setState(env.model, env.data, state, INTEGRATION)
 
 
-def replay(root, *, viewer=False, hold_steps=0):
+def replay(root, *, viewer=False, hold_steps=0, expected_actions=None):
     """Check each measured pre-action state against the saved float32 value."""
     scene, states, actions = read_episode(root)
+    if expected_actions is not None and not np.array_equal(actions, expected_actions):
+        raise ValueError("Recorded actions differ from the selected branch")
     if hold_steps < 0:
         raise ValueError("hold_steps must be nonnegative")
     max_error = 0.0

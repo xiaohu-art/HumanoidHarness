@@ -6,6 +6,7 @@ from pathlib import Path
 class SonicPaths:
     def __init__(self, root: Path):
         self.root = root
+        self.python = root / "envs/eval-sim/bin/python"
         self.velocity_planner = root / "gear_sonic_deploy/planner/target_vel/V2/planner_sonic.onnx"
 
 

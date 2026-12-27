@@ -15,7 +15,9 @@ The return value is measured state. There are no extra entry or exit steps.
   clearly show that one hand cannot manage the object. Do not use two
   hands merely for added stability. Always respect any hand requirements
   in the task.
-- For low objects, bend the knees and lower the pelvis into a squat.
+- Never kneel on both knees. For low objects, squat with both feet planted
+  or kneel on one knee with the other foot planted. Keep at least one
+  knee off the ground throughout the descent, reach and rise.
   Avoid reaching down with straight legs and excessive torso flexion.
 
 ## Motion and continuity

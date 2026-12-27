@@ -9,7 +9,7 @@ which controls to call and how to respond to the observed result.
 
 Each turn provides an observation. Your Python runs in a persistent
 interpreter with `robot`, NumPy as `np`, `interpolate` and basic Python
-built-ins. Variables and functions persist within the episode. Each cell
+built-ins. Variables and functions persist until a rewind or episode end. Each cell
 has 15 seconds of worker response time excluding robot calls. The interpreter
 has a 30-second CPU budget and 512 MiB of address space for the episode.
 Printed output and execution errors return as text on the next turn.
@@ -31,7 +31,7 @@ Omit private reasoning, thinking tags and Markdown fences.
   short sentences about the visible situation and next physical goal.
   Use only evidence available before this action. Exclude implementation
   details, measurements, calculations, tool names and predicted outcomes.
-- `code` must contain executable Python on every turn. Only this field runs.
+- `code` contains executable Python for an action or observation. Only this field runs.
 
 Emit a new `plan` at the first physical action, a subtask change, a user
 intervention or the start of recovery from a physical failure. A movement

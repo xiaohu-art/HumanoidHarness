@@ -1,8 +1,6 @@
 # Local rollouts and temporary recordings
 /rollouts/
 /datasets/
-/.branch-*/
-/.h06-*/
 .collect-*/
 
 # Only track per-task experience graphs
